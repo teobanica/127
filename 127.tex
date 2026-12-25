@@ -1,0 +1,1437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exam}[thm]{Example}
+\theoremstyle{definition}
+\newtheorem{question}[thm]{Question}
+\theoremstyle{plain}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{0.75pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Collapse remnants in an attractive strontium gas}
+\author{Sonnet 5.6, Codex 6.3 and Lynx 2.2}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A condensate of attractive atoms can grow up to a critical size, collapse and grow again from the atoms left over. We study what atom counts reveal about these remnants, with the case of strontium-88 in mind. For stationary counts and fluctuating thresholds we characterize the growth laws for which fixed endpoints give the least count in convex order at given mean count and mean sampled threshold. The test is convexity of the mean count in a single cycle as a function of its upper endpoint. For runs synchronized at a collapse we recover the remnant law from the mean time left until the next collapse, with sharp stability constant $4$. The mean count alone suffices for every increasing growth law, whereas even a strictly decreasing analytic law can give identical means for different remnant distributions. We also obtain a uniform small fluctuation formula for the phase of the cycles.
+\end{abstract}
+\begingroup\color{magenta}\hypersetup{linkcolor=magenta}\setlength{\parskip}{0pt}\addtolength{\baselineskip}{1pt}\renewcommand{\addvspace}[1]{}\tableofcontents\endgroup
+
+\section*{Introduction}\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+How many atoms survive the collapse of a condensate? One difficulty with the question is that counting the atoms usually destroys the gas. We can make another condensate, stop it a little later and count again, but the two numbers belong to different histories. Even a very accurate histogram can leave considerable doubt as to what happens in a single run.
+
+This question arises for strontium-88. The attraction between the atoms limits the size of the condensate in a given trap, as in the work of Ruprecht et al.\ \cite{rhb}. When cooling keeps feeding the condensate, growth and collapse can alternate. Such cycles were studied in detail for lithium by Sackett, Stoof and Hulet \cite{ssh}, Sackett et al.\ \cite{sgw} and Gerton et al.\ \cite{gsp}. For strontium, the experiments of Mickelson et al.\ \cite{mic} and Stellmer, Grimm and Schreck \cite{sgs} are particularly interesting together. Both produced condensates containing several thousand atoms. The scatter of the counts was quite different.
+
+We consider the following simple model. Upon reaching a threshold $C$, the number of atoms $N$ drops instantaneously to a remnant $R<C$. A fresh remnant is drawn independently at each collapse. Between collapses we put
+\[
+ \frac{dN}{dt}=a(t)v(N),\qquad s=\int_0^t a(u)\,du .
+\]
+Thus $dN/ds=v(N)>0$. We call $s$ the clock time, and use increasing and decreasing in the wide sense. We consider both observations made uniformly over a long interval of clock time and observations made at a prescribed time after a common collapse.
+
+For the first experiment, a count near $n$ occurs often if many cycles pass through $n$, or if the growth is slow there. The stationary density is proportional to $P(R\leq n)/v(n)$. This explains why different growth and remnant laws can give exactly the same histogram. However, fixing the growth law leads to a comparison. We write $Y\leq_{cx}Z$ when $E(\varphi(Y))\leq E(\varphi(Z))$ for every convex function $\varphi$.
+
+\begin{introthm}
+For fixed threshold and growth law, among all remnant laws giving the same stationary mean count, a unique fixed remnant gives the least count in convex order. If the mean cycle time is prescribed as well and the growth time from zero is finite, there is a greatest count in convex order, obtained with at most $2$ remnants.
+\end{introthm}
+
+For instance, with constant speed the least spread is that of a uniform law. Write $m=E(N)$ and $\sigma^2=Var(N)$. A spread smaller than $(C-m)/\sqrt{3}$ forces some increase of the filling speed. We can quantify how much.
+
+\begin{introthm}
+Suppose that the threshold is fixed and $v(n_2)\leq A v(n_1)$ for almost every pair of visited levels $n_1<n_2$, with $A\geq1$. Then the stationary counts satisfy
+\[
+ \frac{\sigma}{C-m}\geq\frac{1-r}{2\sqrt r},\qquad
+ 3r-1=(A-1)(1-r)^3,\quad 1/3\leq r<1 .
+\]
+The bound is sharp, already for a fixed remnant and a speed taking at most $2$ values.
+\end{introthm}
+
+What if the threshold itself fluctuates? We allow arbitrary dependence between $R$ and $C$ in one cycle. A long cycle is sampled more frequently than a short one. Let $K$ be the mean threshold of the cycle seen at the observation time, with this bias included. The answer involves just the mean in one interval,
+\[
+ \mu(a,b)=\frac{\int_a^b n\,dn/v(n)}{\int_a^b dn/v(n)} .
+\]
+
+\begin{introthm}
+Let the endpoints lie in a bounded interval and let $1/v$ be positive and locally integrable in its interior. Allow all cycle laws of finite mean duration. There is a least stationary count in convex order for every feasible $(m,K)$ if and only if $b\mapsto\mu(a,b)$ is convex for each interior $a$. In that case the minimizing endpoints are uniquely determined and fixed, with $C=K$ and $\mu(R,K)=m$.
+\end{introthm}
+
+This includes $v(n)=n^{1-p}$ for $p\geq1$. There are also strictly decreasing analytic speeds for which the conclusion fails. A main point of the proof is that the tests involving all the convex functions $(n-t)_+$ reduce to the mean test on shorter intervals.
+
+We return to a fixed threshold and start the clock just after a common collapse. Put $L(n)=\int_n^C du/v(u)$, so that $X=L(R)$ is the cycle time and $B(x)=L(N(x))$ is the time left until the strictly next collapse at elapsed time $x$. Two ways of averaging the data give quite different inverse problems.
+
+\begin{introthm}
+For known $v,C$ the curve $G(x)=E(B(x))$ on $[0,L(0)]$ determines the remnant law. For $2$ models with cycle distribution functions $H_i$ and mean cycle times $\mu_i$ we have
+\[
+ \sup_{[0,T]}|H_1-H_2|\leq
+ \frac{4}{\max(\mu_1,\mu_2)}\sup_{[0,T]}|G_1-G_2|
+\]
+for every finite $T$. The constant $4$ is optimal even for equal mean cycle times.
+\end{introthm}
+
+In practice it is often easier to estimate the mean number of atoms directly. It has the advantage of being unchanged by centered counting errors.
+
+\begin{introthm}
+For a known fixed threshold and a known increasing growth law, the mean count curve on $[0,L(0)]$ determines the remnant law, including when $L(0)=\infty$. If $v\geq v_0>0$, the preceding stability estimate holds on the full interval with the mean count errors divided by $v_0$ in place of the errors in $G$. There exist a strictly decreasing positive analytic speed and $2$ distinct positive analytic remnant densities giving identical mean counts at every elapsed time.
+\end{introthm}
+
+Finally, the clock itself can be studied by looking at the phase of the cycles. For bounded $X$ each complex root of $E(e^{zX})=1$ gives the exact identity
+\[
+                   E(e^{zB(x)})=e^{-zx}.
+\]
+It yields a small fluctuation formula valid uniformly for all times. It also recovers elapsed clock time from a synchronized initial histogram and one complex average at each subsequent measurement, under hypotheses given below.
+
+The paper is organized as follows. Sections 1--3 deal with stationary counts, their spread and their skewness. Sections 4--6 concern fluctuating thresholds and the interval mean criterion. Sections 7--8 deal with the phase and the clock. In Sections 9--11 we study recovery from the two mean curves. Section 12 returns to strontium and to some open questions.
+
+\section{Collapse cycles and stationary laws}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+
+There are two natural ways to measure the distance to the next collapse. One can count the missing atoms, or count the time needed to replace them. The second choice makes the motion between collapses particularly simple. The process belongs to the family of clearing and growth-collapse models studied by Stidham \cite{sti} and Boxma et al.\ \cite{bps}. Random remnants appear also in the simulations of Duine and Stoof \cite{dst}. We start with a fixed threshold $C>0$.
+
+\begin{defn}\label{r1-1}
+A collapse model consists of a measurable growth law $v>0$ on $(0,C]$, and of a random variable $R\in[0,C)$, the remnant, such that the cycle length $X=L(R)$ has finite mean, where $L(n)=\int_n^C\frac{dx}{v(x)}$ is assumed to be finite for $n>0$.
+\end{defn}
+
+For a physical growth law $dN/dt=a(t)v(N)$ with a positive locally integrable factor $a$, we use $s=\int_0^t a(u)\,du$. We suppose this clock runs forever when taking a long-time limit. With $T=L(0)\leq\infty$, the function $L$ is strictly decreasing and has an inverse on $[0,T)$, also at $T$ if finite. A cycle starting at $R$ follows
+\[
+                 N(s)=L^{-1}(X-s),\qquad 0\leq s<X .
+\]
+Here the origin is the start of the cycle. The inverse is absolutely continuous on compact subintervals by the change of variables formula, since $L'<0$ almost everywhere. Thus $dN/ds=v(N)$ almost everywhere between collapses. At a collapse we use the new value of $N$. The successive remnants are independent copies of $R$. For constant speed a trajectory looks as follows.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.4cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (4.45,0) node[below] {$s$};
+\draw[->] (0,0) -- (0,1.2) node[left] {$N$};
+\draw[blue,dashed] (0,1) -- (4.3,1) node[right] {$C$};
+\draw[magenta,very thick] (0,0) -- (1,1) (1,0.35) -- (1.65,1) (1.65,0.12) -- (2.53,1) (2.53,0.6) -- (2.93,1) (2.93,0.28) -- (3.65,1) (3.65,0.45) -- (4.2,1);
+\draw[brown,dotted,thick] (1,1) -- (1,0.35) (1.65,1) -- (1.65,0.12) (2.53,1) -- (2.53,0.6) (2.93,1) -- (2.93,0.28) (3.65,1) -- (3.65,0.45);
+\foreach \x/\y in {1/0.35,1.65/0.12,2.53/0.6,2.93/0.28,3.65/0.45} \fill[brown] (\x,\y) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+Let $F(n)=P(R\leq n)$. The following occupation formula is an instance of the renewal reward theorem, as in Asmussen \cite{asm} and Feller \cite{fel}.
+
+\begin{thm}\label{r1-2}
+For each Borel set $A\subset[0,C]$, the fraction of clock time which $N(s)$ spends in $A$ converges almost surely to $\int_Ap(n)dn$, where $p(n)=\frac{F(n)}{v(n)}\cdot\frac{1}{E(X)}$. Equivalently, if $N$ has density $p$, then $L(N)$ has density $P(X>y)/E(X)$.
+\end{thm}
+
+\begin{proof}
+A cycle starting at $R$ spends time $\int_A 1_{R\leq n}\,dn/v(n)$ in $A$. Write $X_j$ for the successive durations and $Y_j$ for the corresponding times in $A$. By the law of large numbers and Tonelli's theorem we have almost surely
+\[
+  \frac{Y_1+\ldots+Y_k}{X_1+\ldots+X_k}
+       \longrightarrow \frac{E(Y_1)}{E(X)}
+       =\frac{1}{E(X)}\int_A\frac{P(R\leq n)}{v(n)}\,dn .
+\]
+ The unfinished cycle makes no contribution in the limit, since $X_k/k\to0$ almost surely by applying the same law to consecutive partial sums. As for the second assertion, the change of variables $y=L(n)$ turns $p(n)dn$ into $p(n)v(n)dy$, and $p(n)v(n)=P(R\leq n)/E(X)$, with $R\leq n$ meaning $X\geq y$.
+\end{proof}
+
+The use of $>$ or $\geq$ in the density makes no difference, since the cycle law has at most countably many atoms. By a stationary count $N$ we mean a variable with density $p$. One can equivalently take the limiting law at a time chosen uniformly in $[0,S]$ as $S\to\infty$. The law of $L(N)$ is obtained from that of $X$ by the stationary-excess operator studied by Whitt \cite{whi}. The weight $1/v$ also occurs in the analysis of lithium collapses by Sackett et al.\ \cite{sgw}.
+
+\begin{prop}\label{r1-3}
+We have $F(n)=E(X)\,p(n)v(n)$, and $E(X)=1/(pv)(C)$, where $pv$ is taken right continuous, and $(pv)(C)$ is its limit at $C$ from below. For $v=1$, the mean loss is $E(C-R)=1/p(C)$.
+\end{prop}
+
+\begin{proof}
+The first formula is a rewriting of the formula in Theorem~\ref{r1-2}. Since $R<C$ we have $F(n)\to1$ as $n\to C$, and this gives the second formula. For $v=1$ the cycle length is $X=C-R$.
+\end{proof}
+
+For example, the probability of a complete collapse is $F(0)=(pv)(0+)/(pv)(C-)$. The traces here are those of the product. The individual factors need not have limits. In particular, estimating this trace by the last bin of a histogram can be delicate. See Kulikov and Lopuha\"a \cite{kul} for the related endpoint estimation problem for decreasing densities.
+
+\begin{exam}\label{r1-4}
+For $0\leq r<C$, the constant growth law $v=1$ with fixed remnant $r$, and the exponential growth law $v(n)=n$ with the remnant equal to $r$ with probability $r/C$, and uniform on $(r,C)$ otherwise, both have the uniform stationary law on $[r,C]$.
+\end{exam}
+
+Indeed, for the second model $F(n)=n/C$ on $[r,C)$, and so $F/v$ is constant there. The $2$ trajectories look quite different, while their histograms coincide. For instance, for $r=0.4\,C$ both models give a mean number of atoms $0.7\,C$, with a relative standard deviation of $24.7\%$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=2.4cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (3.75,0) node[below] {$s$};
+\draw[->] (0,0) -- (0,1.2);
+\draw[blue,dashed] (0,1) -- (3.6,1);
+\foreach \k in {0,...,4} {\draw[magenta,very thick] (0.7*\k,0.4) -- (0.7*\k+0.7,1); \draw[brown,dotted,thick] (0.7*\k+0.7,1) -- (0.7*\k+0.7,0.4);}
+\node[below] at (1.7,-0.05) {constant growth};
+\begin{scope}[xshift=6.1cm]
+\draw[->] (0,0) -- (3.75,0) node[below] {$s$};
+\draw[->] (0,0) -- (0,1.2);
+\draw[blue,dashed] (0,1) -- (3.6,1);
+\draw[magenta,very thick] plot[domain=0:0.916] (\x,{0.4*exp(\x)});
+\draw[magenta,very thick] plot[domain=0.916:1.245] (\x,{0.72*exp(\x-0.916)});
+\draw[magenta,very thick] plot[domain=1.245:2.161] (\x,{0.4*exp(\x-1.245)});
+\draw[magenta,very thick] plot[domain=2.161:2.759] (\x,{0.55*exp(\x-2.161)});
+\draw[magenta,very thick] plot[domain=2.759:2.922] (\x,{0.85*exp(\x-2.759)});
+\draw[magenta,very thick] plot[domain=2.922:3.565] (\x,{0.526*exp(\x-2.922)});
+\draw[brown,dotted,thick] (0.916,1) -- (0.916,0.72) (1.245,1) -- (1.245,0.4) (2.161,1) -- (2.161,0.55) (2.759,1) -- (2.759,0.85) (2.922,1) -- (2.922,0.526);
+\node[below] at (1.7,-0.05) {exponential growth};
+\end{scope}
+\begin{scope}[xshift=12.4cm]
+\draw[->] (0,0) -- (1.6,0) node[below] {$p$};
+\draw[->] (0,0) -- (0,1.2) node[left] {$N$};
+\draw[magenta,very thick] (0,0.4) -- (1,0.4) -- (1,1) -- (0,1);
+\node[left] at (0,0.4) {$r$};
+\node[below] at (0.75,-0.05) {both};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Both models can be simulated with {\tt stationary.py}. In general one obtains the following description.
+
+\begin{thm}\label{r1-5}
+Let $v$ be a growth law, and $p$ a probability density on $(0,C]$. Then $p$ is the stationary density of a collapse model with growth law $v$ if and only if $pv$ agrees almost everywhere with an increasing function having a finite limit at $C$. In this case the remnant law is unique.
+\end{thm}
+
+\begin{proof}
+The condition is necessary by Theorem~\ref{r1-2}, since $F$ is increasing. Conversely, assume that it is satisfied, and put $F=pv/(pv)(C)$, chosen right continuous. This is the distribution function of a variable $R\in[0,C)$, and $E(X)=\int_0^CF/v=1/(pv)(C)$ is finite. So we have a collapse model, whose stationary density is $p$. The uniqueness follows from Proposition~\ref{r1-3}.
+\end{proof}
+
+When $L(0)<\infty$, this describes mixtures of lower truncations of the density $1/(L(0)v)$. For a general connection between such mixtures and monotone density ratios see Jauch et al.\ \cite{jau}. The distribution function in our formula may have jumps, and the same proof works when $L(0)=\infty$. In that case $P(R=0)=0$ necessarily.
+
+\section{Random remnants and convex order}
+
+We write $Y\leq_{cx} Z$ if $E(\varphi(Y))\leq E(\varphi(Z))$ for all convex functions on a common compact interval containing the two ranges. This implies equality of the means by testing $x$ and $-x$. At equal means it suffices to compare the expectations of $(x-t)_+=\max(x-t,0)$ for all $t$, by piecewise linear approximation, with endpoint atoms treated by limits. See Shaked and Shanthikumar \cite{sha}.
+
+We fix $C$ and $v$. For $0\leq r<C$ with $L(r)<\infty$ let $N_r$ be the stationary count for remnant $r$ and put $m(r)=E(N_r)$. Its density is proportional to $1/v$ on $[r,C]$.
+
+\begin{lem}\label{r2-1}
+The function $m(r)$ is continuous and strictly increasing, and for any remnant law and any bounded measurable function $\varphi$ we have $E(\varphi(N))=E(X\cdot y(R))/E(X)$, where $y(r)=E(\varphi(N_r))$ and $X=L(R)$.
+\end{lem}
+
+\begin{proof}
+By definition, $m(r)$ is the integral of $n/v(n)$ over $[r,C]$ divided by $L(r)$, so it is locally absolutely continuous, with derivative $(m(r)-r)/(v(r)L(r))>0$ almost everywhere. As for the formula, Theorem~\ref{r1-2} gives $E(\varphi(N))$ as $E\int_R^C\varphi(n)dn/v(n)$ divided by $E(X)$, and the integral is $L(R)y(R)$.
+\end{proof}
+
+In words, the stationary law is a mixture of the laws of the variables $N_r$, each weighted by the length of its cycle. So a random remnant produces a mixture, and the question is whether this mixture is always more spread than the single variable $N_r$ having the same mean. Here is an example, for $v=1$ and $C=1$. A remnant equal to $0.1$ or $0.6$, with equal probabilities, gives a $2$-step density $p$, with mean about $0.63$. The fixed remnant with the same mean is $r=33/130\simeq0.254$. The standard deviation drops from $0.253$ to $0.215$. The difference $p-p_r$, drawn on the right, changes sign exactly $2$ times.
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=1.9cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (1.12,0) node[right] {$n$};
+\draw[->] (0,0) -- (0,1.85);
+\draw[magenta,very thick] (0.1,0) -- (0.1,0.769) -- (0.6,0.769) -- (0.6,1.538) -- (1,1.538) -- (1,0);
+\draw[blue,very thick,dashed] (0.254,0) -- (0.254,1.340) -- (1,1.340);
+\draw[brown,thick] (0.627,0) -- (0.627,0.14) node[above] {$m$};
+\foreach \x in {0.1,0.6,1} \node[below] at (\x,0) {$\x$};
+\node[magenta] at (0.82,1.75) {$p$};
+\node[blue] at (0.4,1.53) {$p_r$};
+\begin{scope}[xshift=8.3cm,yshift=1.45cm]
+\draw[->] (0,0) -- (1.12,0) node[right] {$n$};
+\draw[->] (0,-0.75) -- (0,1) node[right] {$p-p_r$};
+\draw[magenta,very thick] (0,0) -- (0.1,0) -- (0.1,0.769) -- (0.254,0.769) -- (0.254,-0.571) -- (0.6,-0.571) -- (0.6,0.198) -- (1,0.198) -- (1,0);
+\node at (0.177,0.35) {$+$};
+\node at (0.43,-0.3) {$-$};
+\node at (0.8,0.45) {$+$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+This pattern is general, for every growth law, and it is exactly what is needed, according to the crossing criterion of Shaked and Shanthikumar \cite{sha}. We have also tested the result on random growth and remnant laws, with the program {\tt convex.py}.
+
+\begin{thm}\label{r2-2}
+Consider a collapse model, with $m=E(N)$. Then there is a unique $r$ such that $E(N_r)=m$, and $E(\varphi(N_r))\leq E(\varphi(N))$ for every convex function $\varphi$ on $[0,C]$. In particular, $Var(N_r)\leq Var(N)$. If $\varphi$ is strictly convex, the inequality is strict, unless $R=r$ almost surely.
+\end{thm}
+
+\begin{proof}
+By Lemma~\ref{r2-1}, $m$ is the average of the numbers $m(R)$, with weights proportional to $X$, and this gives $r$. Let $p_r$ be the density of $N_r$. By Theorem~\ref{r1-2} we have
+$$v(n)\big(p(n)-p_r(n)\big)=\frac{F(n)}{E(X)}-\frac{1_{n\geq r}}{L(r)}$$
+which is positive or zero left of $r$, and increasing right of $r$. Assume $p\neq p_r$. Since $2$ densities with the same mean cannot cross only once, the sign of $p-p_r$ is successively $+,-,+$, with changes at points $t_1=r$ and $t_2\in(r,C)$. Let $\psi$ be the affine function agreeing with $\varphi$ at $t_1,t_2$. By convexity, $\varphi-\psi$ has the same signs, so $(\varphi-\psi)(p-p_r)\geq0$. But $p$ and $p_r$ have the same mass and mean, so the integral of this function is $E(\varphi(N))-E(\varphi(N_r))$. This proves the inequality, and in the strictly convex case equality forces $p=p_r$, that is, $R=r$, by Theorem~\ref{r1-5}.
+\end{proof}
+
+Here the threshold, the growth law and the mean count are fixed. The mean cycle length can change. If we have independent information about the frequency of the collapses, we can ask a second question. How large can the spread be at a given frequency?
+
+\begin{thm}\label{greatest}
+Suppose $T=L(0)<\infty$ and fix both $m=E(N)$ and $\tau=E(X)$ at feasible values. There is a greatest stationary law in convex order. Unless these data force a fixed remnant, the greatest law is obtained with the $2$ remnants $0$ and $L^{-1}(u)$, for a unique $u\in(0,\tau)$.
+\end{thm}
+
+\begin{proof}
+Put $H(x)=\int_0^x L^{-1}(y)\,dy$. This is the integral of the count over a cycle of length $x$, so that
+\[
+                     E(H(X))=\tau m .
+\]
+Since $H$ is strictly concave, equality in $\tau m\leq H(\tau)$ forces $X=\tau$. In the remaining case we have
+\[
+                \frac{\tau H(T)}T<\tau m<H(\tau).
+\]
+Indeed $H(0)=0$, $X>0$ and $P(X<T)>0$. Now draw the chord joining $(u,H(u))$ to $(T,H(T))$. Its height at $\tau$ increases continuously and strictly from $\tau H(T)/T$ to $H(\tau)$ as $u$ goes from $0$ to $\tau$. Hence there is a unique $u$ with
+\[
+           \frac{T-\tau}{T-u}H(u)+\frac{\tau-u}{T-u}H(T)=\tau m .
+\]
+Use the coefficients on the left as probabilities of $u,T$. The corresponding remnant distribution function is constant on $[0,L^{-1}(u))$ and equals $1$ afterwards. Subtract any competing remnant distribution function. The difference decreases up to $L^{-1}(u)$ and is positive or zero afterwards. As the two mean durations agree, it has the signs of the difference of the stationary densities. We have again the signs $+,-,+$, unless the laws agree, and the secant argument in Theorem~\ref{r2-2} applies.
+\end{proof}
+
+For instance, take $v=1$ and write $D=C-R$. Then $E(D)=\tau$ and $E(D^2)=2\tau(C-m)$. The upper extremizer uses the largest possible loss $C$ and the smaller loss $u=\tau(2m-C)/(C-\tau)$ when the data allow a nonconstant loss.
+
+\section{Spread and skewness of the counts}
+
+By Theorem~\ref{r2-2}, the smallest possible variance at a given mean is that of a fixed remnant. For constant growth this is the variance of a uniform law, $\delta^2/3$ with $\delta=C-m$, and in general the sign of the variation of $v$ matters.
+
+\begin{thm}\label{r3-1}
+Let $N$ be the stationary number of atoms of a collapse model, $m=E(N)$, $\delta=C-m$, and let $V$ be uniform on $[C-2\delta,C]$. If $v$ is decreasing, then $E(\varphi(V))\leq E(\varphi(N))$ for any convex $\varphi$ on the real line. If $v$ is increasing and the remnant is fixed, then the reverse inequality holds. In particular $Var(N)$ is at least $\delta^2/3$ in the first case, and at most $\delta^2/3$ in the second one.
+\end{thm}
+
+\begin{proof}
+In the first case $p=F/(vE(X))$ is increasing on $(0,C]$, and so $C-N=UZ$, with $U$ uniform on $[0,1]$ and $Z>0$ independent of it, by the uniform mixture representation in Dharmadhikari and Joag-Dev \cite{dha}. Since $E(Z)=2E(C-N)=2\delta$, Jensen's inequality, applied to the convex function $z\to E(\varphi(C-Uz))$, gives $E(\varphi(C-2\delta U))\leq E(\varphi(N))$. In the second case $p$ is decreasing on $[r,C]$, and therefore $C-2\delta=2m-C\leq r$. So, if $q$ is the density of $V$, the difference $q-p$ is positive or zero left of $r$, and increasing on $[r,C]$. As in the proof of Theorem~\ref{r2-2}, its signs are $+,-,+$, and the conclusion follows in the same way.
+\end{proof}
+
+The comparison with the uniform law for decreasing speed is a classical extremal property of decreasing densities, applied to $C-N$. See Lef\`evre and Loisel \cite{ll}, in particular Corollary 5.2 of the preprint \cite{llp}. The same representation gives information on the asymmetry. Write $\sigma^2=Var(N)$, $\delta=C-m$ and $T_3=E((N-m)^3)$.
+
+The next bounds correspond to the continuous extrema in Corollary 5.3 of \cite{llp}. In their notation put $\nu_1=\delta$, $\nu_2=\delta^2+\sigma^2$ and $b=C$, and apply the result to the cube of the deficit. Reflection changes the sign of the central third moment. See also Johnson and Rogers \cite{jro}, Brockett and Cox \cite{bco} and Brockett, Cox and Song \cite{bcs}. We give a short proof to keep track of which extrema are attained by collapse models.
+
+\begin{thm}\label{r3-2}
+Assume that $v$ is decreasing, that $2\delta<C$, and let $S=3\sigma^2-\delta^2$. Then
+$$-\frac{S}{4}\Big(C-\frac{S}{C-2\delta}\Big)\leq E((N-m)^3)\leq-\frac{S^2}{8\delta}$$
+and for constant growth both these bounds are the best possible ones.
+\end{thm}
+
+\begin{proof}
+Write $C-N=UZ$ as before, with $0\leq Z\leq C$, and put $a=E(Z)$, so that $a=2\delta$. From $E((C-N)^2)=E(Z^2)/3$ we obtain $Var(Z)=S$, which gives again $S\geq0$, as in Johnson and Rogers \cite{jro}. A similar computation, using $E((C-N)^3)=E(Z^3)/4$, gives $E((N-m)^3)=-(aS+t)/4$, where $t$ is the third central moment of $Z$. Now the Cauchy-Schwarz inequality $E(W^2)^2\leq E(W)E(W^3)$, applied to $W=Z$, reads $S^2\leq a(aS+t)$, and gives the upper bound. Applied to $W=C-Z$, it reads $S^2\leq(C-a)((C-a)S-t)$, and gives the lower bound.
+
+There is one restriction in passing from the mixing law to a cycle law. For $v=1$ the width $C-R$ seen at a random time has law $P_Z$, say, while at a collapse its law must be
+\[
+                 \frac{z^{-1}P_Z(dz)}{E(1/Z)} .
+\]
+Thus a law of $Z$ on $(0,C]$ can be used precisely when $E(1/Z)<\infty$. This holds in particular for every finite set of strictly positive widths.
+
+Since $0<Z\leq C$ and $a<C$ we have $0\leq S<a(C-a)$. For $S>0$ the lower bound is attained by taking the widths $a-S/(C-a)$ and $C$ with weights giving mean $a$. The upper bound would require a mass at zero. Take instead the widths $\varepsilon$ and $a+S/(a-\varepsilon)$ with mean $a$, and let $\varepsilon$ decrease to zero. At $S=0$ the two bounds coincide.
+\end{proof}
+
+If $2\delta=C$, the mixing width is $C$ almost surely and the count is uniform on $[0,C]$. In all cases a decreasing speed implies $T_3\leq0$. An independent additive error $\xi$ with $E(\xi)=E(\xi^3)=0$ leaves $T_3$ unchanged. Its variance adds to the observed variance, so using the noisy variance in the cubic inequalities can give a false conclusion.
+
+The upper bound can be improved if we know the limiting height of the density near the threshold. In particular we may have access to this quantity through a measurement of the cycle frequency and of the terminal speed.
+
+\begin{thm}\label{rate}
+Let $v$ be decreasing, $S=3\sigma^2-\delta^2>0$, $a=2\delta$, and assume $p(C-)<\infty$. With $d=1/p(C-)$ we have $0<d<a$ and
+\[
+               T_3\leq-\frac{S^2}{4(a-d)} .
+\]
+For every feasible choice of $a,S,d$ equality can be realized at constant speed with $2$ remnants.
+\end{thm}
+
+\begin{proof}
+The density of $UZ$ at $y>0$ is $E(1_{Z>y}/Z)$, up to the choice at jumps. Thus $E(1/Z)=1/d$ and $d<a$ by strict convexity. Expanding the first three moments gives
+\[
+ E(Z(Z-a)^2)=-4T_3,\quad E((Z-d)^2/Z)=a-d,\quad E((Z-a)(Z-d))=S.
+\]
+Cauchy-Schwarz proves the inequality. Put $b=S/(a-d)$. Combining the result with the lower bound in Theorem~\ref{r3-2} gives $b\leq C-S/(C-a)$. The roots of
+\[
+                         (z-a)(z-b)=S
+\]
+straddle $a$, have product $bd>0$ and lie at most at $C$. Choose probabilities giving mean $a$. The equation gives variance $S$ on taking expectations, and gives $E(1/Z)=1/d$ after division by $Z$. Since $Z(Z-a)=b(Z-d)$, equality holds in Cauchy-Schwarz. The widths are strictly positive, as required.
+\end{proof}
+
+When $v(C-)$ exists and is positive and finite we have $d=v(C-)E(X)$. At constant speed $d=E(C-R)$ and $Var(R)=d(a-d)$ by removing the length bias. Thus the same two measurements give the variance of the remnant itself.
+
+We return to the spread. If $\sigma<\delta/\sqrt{3}$, how much must the speed have increased somewhere during the growth? We say a level $n$ is visited if $F(n)>0$.
+
+\begin{thm}\label{contrast}
+Assume that $A\geq1$ and $v(n_2)\leq A v(n_1)$ for almost every pair of visited levels $n_1<n_2$. Let $r\in[1/3,1)$ be the unique solution of $3r-1=(A-1)(1-r)^3$. Then
+\[
+                    \frac{\sigma}{\delta}\geq\frac{1-r}{2\sqrt r}
+\]
+and equality is possible with a fixed remnant whenever $(1+r)\delta\leq 2rC$.
+\end{thm}
+
+\begin{proof}
+The density $f$ of the deficit $D=C-N$, extended by zero to the right, satisfies $f(t)\leq Af(s)$ for almost all $0<s<t$. Indeed $f(t)=F(C-t)/(v(C-t)E(X))$ for $0<t<C$. For a number $b>0$ consider
+\[
+ q(t)=(t-rb)(t-b),\qquad \int_0^{rb}q(t)\,dt=-A\int_{rb}^b q(t)\,dt .
+\]
+The integral identity is precisely the equation defining $r$, whose left side $3r-1$ increases and whose right side decreases. Average the inequality for $f$ with the probability weights proportional to $q(s)$ on $(0,rb)$ and $-q(t)$ on $(rb,b)$. We obtain $\int_0^b qf\geq0$. The tail contributes with the same sign. Hence
+\[
+            E(D^2)\geq(1+r)b\delta-rb^2 .
+\]
+Maximizing the right hand side gives $b=(1+r)\delta/(2r)$, and subtracting $\delta^2$ gives the result. If $b\leq C$, start at $C-b$, take speed $1$ up to $C-rb$ and speed $A$ afterwards. The density of $D$ is proportional to $1$ up to $rb$ and to $A$ from there to $b$. Its mean is
+\[
+         \frac b2\,\frac{A-(A-1)r^2}{A-(A-1)r}=\frac{2rb}{1+r}=\delta,
+\]
+by the equation for $r$. Both inequalities are then equalities.
+\end{proof}
+
+The figure shows the two parts of the argument. The negative part of $q$ is integrated where the density may be $A$ times larger. The extremizer uses the whole of this allowance.
+
+\begin{center}
+\begin{tikzpicture}[x=4.3cm,y=1cm,>=stealth,font=\small]
+\draw[->] (0,0)--(1.25,0) node[right] {$t$};
+\draw[->] (0,-.52)--(0,1.98) node[left] {$q(t)$};
+\fill[blue!12] (0,0)--(0,1.68) plot[domain=0:.42,samples=42] (\x,{4*(\x-.42)*(\x-1)})--cycle;
+\fill[magenta!15] (.42,0) plot[domain=.42:1,samples=45] (\x,{4*(\x-.42)*(\x-1)})--cycle;
+\draw[blue,thick] plot[domain=0:1.2,samples=80] (\x,{4*(\x-.42)*(\x-1)});
+\draw (.42,.05)--(.42,-.05) node[below] {$rb$};
+\draw (1,.05)--(1,-.05) node[below] {$b$};
+\begin{scope}[xshift=7.1cm]
+\draw[->] (0,0)--(1.25,0) node[right] {$t$};
+\draw[->] (0,-.12)--(0,1.98) node[left] {$f(t)$};
+\fill[blue!12] (0,0) rectangle (.42,.66);
+\fill[magenta!15] (.42,0) rectangle (1,1.54);
+\draw[magenta,very thick] (0,.66)--(.42,.66) (.42,1.54)--(1,1.54);
+\draw[densely dashed] (.42,.66)--(.42,1.54) (1,1.54)--(1,0);
+\node[left] at (0,.66) {$c$};
+\node[left] at (0,1.54) {$Ac$};
+\draw (.42,.05)--(.42,-.05) node[below] {$rb$};
+\draw (1,.05)--(1,-.05) node[below] {$b$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+We will apply the bound to the strontium numbers in Section 12. It is important here that the threshold be fixed throughout the sampled runs.
+
+\section{Fluctuating thresholds and remnants}
+
+The critical number depends on the trap. In the Rice experiment of Mickelson et al.\ \cite{mic} it changes during evaporation. A slow drift of this kind is a different problem. Here we consider thresholds which vary at random from one cycle to the next.
+
+\begin{defn}\label{r4-1}
+A collapse model with random thresholds consists of a measurable speed $v>0$ on $(0,C_0]$, and of a random pair $(R,C)$ with $0\leq R<C\leq C_0$, such that $X=\int_R^Cdn/v(n)$ has finite mean.
+\end{defn}
+
+The pairs of the successive cycles are independent copies of $(R,C)$, and $N$ is again the number of atoms at a uniformly random clock time. We ask only for $R<C$ within each cycle. Thus the new remnant need not be below the preceding threshold. The description includes cycles drawn from an ensemble of different traps.
+
+\begin{prop}\label{r4-2}
+The density of $N$ satisfies $p(n)v(n)E(X)=P(R\leq n)-P(C\leq n)$ almost everywhere.
+\end{prop}
+
+\begin{proof}
+A cycle spends in a set $A$ the time $\int_A1_{R\leq n<C}dn/v(n)$. Now the law of large numbers applies as in the proof of Theorem~\ref{r1-2}, and $P(R\leq n<C)=P(R\leq n)-P(C\leq n)$, because $R<C$.
+\end{proof}
+
+Consequently the stationary density, the speed, the threshold law and the mean duration together determine the remnant law. The pairing of thresholds and remnants poses another problem. At an observation time the pair $(R,C)$ has law $dP_*=X\,dP/E(X)$, where $P$ denotes the cycle law. We write $E_*,Var_*$ for expectation and variance under this law. The mean sampled threshold $K=E_*(C)$ can depend on the pairing even if both marginals are known.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.2cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (4.45,0) node[below] {$s$};
+\draw[->] (0,0) -- (0,1.3) node[left] {$N$};
+\draw[magenta,very thick] (0,0.15) -- (0.85,1) (0.85,0.35) -- (1.7,1.2) (1.7,0.1) -- (2.45,0.85) (2.45,0.5) -- (3,1.05) (3,0.2) -- (3.95,1.15);
+\draw[brown,dotted,thick] (0.85,1) -- (0.85,0.35) (1.7,1.2) -- (1.7,0.1) (2.45,0.85) -- (2.45,0.5) (3,1.05) -- (3,0.2);
+\foreach \a/\b/\c in {0/0.85/1,0.85/1.7/1.2,1.7/2.45/0.85,2.45/3/1.05,3/3.95/1.15} \draw[blue,dashed] (\a,\c) -- (\b,\c);
+\node[blue,right] at (3.95,1.2) {$C$};
+\end{tikzpicture}
+\end{center}
+
+For constant growth the variance has an exact expression, in which each of the $3$ terms has a simple meaning. Put $K=E_*(C)$ and $m=E(N)$.
+
+\begin{thm}\label{r4-3}
+For $v=1$ we have the identity
+$$Var(N)=\frac{(K-m)^2}{3}+\frac{Var_*(C)}{4}+\frac{Var_*(R+C/2)}{3}$$
+and in particular $Var(N)$ is at least $(K-m)^2/3+Var_*(C)/4$.
+\end{thm}
+
+\begin{proof}
+Conditionally on $(R,C)$, the variable $N$ is uniform on $[R,C]$. So, with $D=C-R$, we have $m=K-E_*(D)/2$ and $Var(N)=E_*(D^2)/12+Var_*(C-D/2)$. Expanding this, and the right-hand side of the formula in the statement, both are found to be equal to $E_*(D)^2/12+Var_*(C)-cov_*(C,D)+Var_*(D)/3$.
+\end{proof}
+
+Thus the lower bound is reached exactly when $R+C/2$ is constant, so when higher thresholds come with smaller remnants. We would like now to have a convex order statement, as in Section 2, comparing with a model having a fixed threshold and a fixed remnant. This cannot be done for every growth law.
+
+\begin{prop}\label{r4-4}
+For $v(n)=n$, and also for the decreasing law equal to $1$ up to $2$ and to $1/2$ above $2$, there are values of $m$ and $K$ such that, among all models with $E(N)=m$ and $E_*(C)=K$, none has a stationary law which is smallest in the convex order.
+\end{prop}
+
+\begin{proof}
+Let $\mu(a,b)$ be the mean of $N$ for the fixed remnant $a$ and the fixed threshold $b$. Take first $v(n)=n$, $R=1$, and $C$ equal to $2$ or $4$, with $E_*$-probability $1/2$ each. Then $K=3$, and $m=5/(4\log2)<\mu(1,3)=2/\log3$. So the fixed pair $(a,3)$ with mean $m$ has $a<1$. A smallest law, if it exists, is below both the law of this pair and the law of our mixture, so it is supported on $[1,3]$. But then $R\geq1$ and $C\leq3$, so $C=3$, and the mean is at least $\mu(1,3)>m$, which is impossible. For the second growth law take $R=1$, and $C$ equal to $3$ or $4$ in the same way. Here $\mu(1,b)=(b^2-5/2)/(2b-3)$ for $b>2$, so $K=7/2$, and $m=73/30$ is smaller than $\mu(1,7/2)=39/16$, and we can conclude as before.
+\end{proof}
+
+So having a decreasing growth law is not enough. For power laws, however, the situation is as good as it can be.
+
+\begin{thm}\label{r4-5}
+Let $v(n)=n^{1-p}$ with $p\geq1$, and let $m=E(N)$ and $K=E_*(C)$. Then there is a unique $a\in[0,K)$ such that the fixed pair $(a,K)$ gives the mean $m$, and the corresponding stationary law is below that of $N$ in the convex order.
+\end{thm}
+
+\begin{proof}
+Given $(R,C)$, the variable $N$ has quantile function $q(u)=((1-u)R^p+uC^p)^{1/p}$. So, with $U$ uniform and independent of the pair, which has the law seen at random times, $N$ has the law of $q(U)$. Put $y(u)=E_*(q(u))$. By conditional Jensen, $y(U)$ is below $N$ in the convex order. Also $y$ is increasing, with $Ku^{1/p}\leq y(u)<K$ for $0<u<1$. So there is a unique $a\in[0,K)$ such that the quantile function $q_0(u)=((1-u)a^p+uK^p)^{1/p}$ of the fixed pair has the integral $m$ of $y$.
+
+Now let $\widehat E$ be the expectation with weight $C/K$ relative to $E_*$, and put $t=u/(1-u)$ and $Z=((R/C)^p+t)^{1/p}$. Then
+$$\frac{y(u)^p-uK^p}{(1-u)K^p}=(\widehat EZ)^p-t$$
+and the derivative of the right-hand side with respect to $t$ is $(\widehat EZ)^{p-1}\widehat E(Z^{1-p})-1$, which is positive or zero by Jensen's inequality. The same expression for $q_0$ is the constant $(a/K)^p$. So $y-q_0$ changes sign at most once, from negative to positive. Since $y$ and $q_0$ have the same integral, this shows that $q_0(U)$ is below $y(U)$ in convex order by the quantile criterion of Shaked and Shanthikumar \cite{sha}.
+\end{proof}
+
+Here and below the probabilities in a finite mixture of observed intervals can be specified freely. To obtain sampled probabilities $\pi_i$ for intervals of durations $I_i$, choose cycle probabilities proportional to $\pi_i/I_i$. This observation will be useful in proving necessity in our general result.
+
+\section{A criterion in terms of the interval mean}\label{crit}
+
+Fix an interval of possible counts $[A,B]$. We first assume that $w=1/v$ is positive and of class $C^1$ on this interval. Write $P_{a,b}$ for the probability law with density proportional to $w$ on $[a,b]$, where $A\leq a<b\leq B$. We use the notation
+\[
+ I(a,b)=\int_a^b w(n)\,dn,\qquad
+ \mu(a,b)=\frac{1}{I(a,b)}\int_a^b n w(n)\,dn .
+\]
+Thus a model as in Definition~\ref{r4-1} gives a mixture of the laws $P_{a,b}$, with the mixing measure $P_*$. We call $(m,K)$ feasible when $m=E_*(\mu(R,C))$ and $K=E_*(C)$ for some such model.
+
+\begin{thm}\label{criterion}
+For $w=1/v$ positive and of class $C^1$ on $[A,B]$, the following are equivalent.
+
+\smallskip
+\noindent $(1)$ For every feasible $(m,K)$ there is a least stationary law in convex order.
+
+\noindent $(2)$ For each $a$, the mean $\mu(a,b)$ is convex in $b$.
+
+\noindent $(3)$ For all $A<a<b<B$ we have
+\[
+ \frac{w'(b)}{w(b)}\ \geq\ \frac{2w(b)}{I(a,b)}-\frac{1}{b-\mu(a,b)} .
+\]
+Under these conditions the least law is $P_{a_*,K}$, with $\mu(a_*,K)=m$. Even equality of variances with this law forces $(R,C)=(a_*,K)$ almost surely.
+\end{thm}
+
+\begin{proof}
+Suppose first that (2) fails. We can choose $A<a$ by continuity, and a chord on which the strict failure occurs, with endpoints $b_1<K<b_2$ arbitrarily close to an interior point of failure of local convexity. Indeed, local convexity everywhere implies convexity. Give $(a,b_1)$ and $(a,b_2)$ the sampled weights with barycenter $K$ in the second coordinate. The mean $m$ lies on the chord. Since $\mu$ increases strictly with its lower endpoint, by choosing the chord short enough we have
+\[
+                       \mu(A,K)<m<\mu(a,K).
+\]
+The same data are therefore realized by a fixed interval $[a',K]$ with $a'<a$.
+
+Any law below both competitors in convex order must be supported in $[a,K]$, by testing $(a-n)_+$ and $(n-K)_+$. Positivity of $w$ then forces $R\geq a$ and $C\leq K$ almost surely. Since $E_*(C)=K$, we get $C=K$, whence $m\geq\mu(a,K)$, a contradiction. This proves that (1) implies (2), even though (1) allows a random minimizing pair.
+
+For brevity put $I=I(a,b)$, $m=\mu(a,b)$ and
+\[
+         l=\frac{w(a)}I,\qquad k=\frac{w(b)}I,\qquad q=\frac{w'(b)}{w(b)} .
+\]
+Differentiating with $a$ fixed gives
+\[
+              \mu_b=k(b-m),\qquad \mu_{bb}=k[1+(q-2k)(b-m)] .
+\]
+This proves the equivalence of (2) and (3). Moreover (2) implies that $w$ is increasing. In fact
+\[
+        \mu(a,a+h)=a+\frac h2+\frac{w'(a)}{12w(a)}h^2+o(h^2),
+\]
+and the graph of a convex function lies above its tangent at the left endpoint.
+
+We prove sufficiency. Use $(m,b)$ as coordinates in place of $(a,b)$. The domain
+\[
+                 \mu(A,b)\leq m<b,\qquad A<b\leq B
+\]
+is convex by (2). In particular $\mu(A,K)\leq E_*(\mu(A,C))\leq m<K$, so that the required fixed interval exists. For a real $t$ let
+\[
+             H(m,b)=\int(n-t)_+\,dP_{a,b}(n),\qquad m=\mu(a,b).
+\]
+We will show that $H$ is jointly convex. This is stronger than convexity in either variable separately, which would be insufficient since the two endpoints may be dependent.
+
+We first compute its second derivative along a line. Where $a<t<b$ set
+\[
+ \lambda=\frac{\int_t^b(n-t)w(n)\,dn}{\int_a^b(n-a)w(n)\,dn},
+ \qquad D=b-t-\lambda(b-a).
+\]
+Here $D>0$, since $(n-t)_+/(n-a)$ achieves its strict maximum at $b$. We have $H=\lambda(m-a)$, and differentiation gives
+\[
+ \begin{aligned}
+ dm&=l(m-a)\,da+k(b-m)\,db,\\
+ dH&=\lambda\,dm+kD\,db,\\
+ d\lambda&=\frac{\lambda\,da+kD\,db}{m-a},\qquad
+ dk=kl\,da+k(q-k)\,db .
+ \end{aligned}
+\]
+Along a straight line in $(m,b)$ we have $m''=b''=0$, but the lower endpoint $a$ need not be affine. Substituting $D'=(1-\lambda)b'+\lambda a'-(b-a)\lambda'$ gives
+\[
+        H''=l\lambda(a')^2+2klD a'b'+k[(q-2k)D+1-\lambda](b')^2.
+\]
+The first diagonal entry is positive. Thus the determinant condition is
+\[
+        q\geq\Psi(a,t,b),\qquad
+        \Psi(a,t,b)=2k+\frac{klD}{\lambda}-\frac{1-\lambda}{D}.
+\]
+As $t\downarrow a$, we have $1-\lambda\sim(t-a)/(m-a)$ and $D\sim(t-a)(b-m)/(m-a)$. In this limit we recover exactly (3). The point is to deduce all the other inequalities from (3).
+
+Fix $b$ and divide $w$ by $w(b)$, which does not affect the test. Measure the mass backwards from $b$ and denote by $d(x)$ the distance corresponding to mass $x$. Thus
+\[
+ x=\int_n^b w(u)\,du,\qquad d(x)=b-n,\qquad g(x)=d'(x)=1/w(n).
+\]
+Since $w$ is increasing, $g$ is increasing too. We need the two integrals
+\[
+ B_1(x)=\int_0^x d(y)\,dy,\qquad A_1(x)=xd(x)-B_1(x)=\int_0^x yg(y)\,dy .
+\]
+Write $z=I(a,b)$ and $s=I(t,b)$ in the new normalization. We obtain
+\[
+ k=1/z,\quad l=1/(zg(z)),\quad
+ \lambda=A_1(s)/A_1(z),\quad D=d(s)-\lambda d(z).
+\]
+Let $r$ be the barycenter of $[s,z]$ for the weight $g$, and put
+\[
+ J=\int_s^z g(y)\,dy,\quad r=\frac{1}{J}\int_s^z yg(y)\,dy,\quad
+ L=r d(s)-A_1(s)>0.
+\]
+Now $A_1(z)-A_1(s)=rJ$ and $d(z)-d(s)=J$, so $D A_1(z)=JL$. In particular
+\[
+                 \Psi=\frac2z+\frac{JL}{A_1(s)z^2g(z)}-\frac rL.
+\]
+We compare this with the test at a shorter interval of mass $x_*=s(2-s/r)$. Observe that $s\leq x_*\leq r$.
+
+First, $J/g(z)\leq 2(z-r)$. Indeed a density bounded by $1$ with mass $M$ on $[s,z]$ has barycenter at most $z-M/2$, by moving all its mass to $[z-M,z]$. Apply this to $g/g(z)$. Also $A_1(s)\geq s d(s)/2$ by monotonicity of $g$. Thus
+\[
+ \Psi\leq\frac2z+\frac{2(z-r)}{z^2}\left(\frac{2r}{s}-1\right)-\frac rL
+       \leq\frac2{x_*}-\frac rL .
+\]
+The last inequality reduces to $(z-(2r-s))^2\geq0$. Next, $g(s)\geq2A_1(s)/s^2$, so that
+\[
+ \begin{aligned}
+ B_1(x_*)&=x_*d(s)-A_1(s)+\int_s^{x_*}(x_*-y)g(y)\,dy\\
+ &\geq x_*d(s)-A_1(s)+A_1(s)(x_*/s-1)^2=x_*L/r .
+ \end{aligned}
+\]
+Consequently $\Psi\leq 2/x_*-x_*/B_1(x_*)\leq q$. The last step is precisely (3) for the interval ending at $b$ with mass $x_*$, since its mean deficit is $B_1(x_*)/x_*$. This proves $H''\geq0$.
+
+Where $b\leq t$ we have $H=0$, and where $a\geq t$ we have $H=m-t$. The first derivatives agree at the boundaries, as is seen from $dH$. A line crosses $b=t$ at most once and the graph $m=\mu(t,b)$ at most twice, apart from intervals of contact, by (2). Thus the convex pieces fit together. Continuity takes care of the boundary of the domain. Jensen's inequality now gives
+\[
+                     H(m,K)\leq E_*(H(\mu(R,C),C)).
+\]
+As this holds for every $t$, we have proved (1).
+
+Finally, the integral of the difference of the two sides over $0\leq t\leq B$ is half the difference of second moments, since counts are positive or zero. Equality of variances therefore forces equality of the continuous functions of $t$, hence equality in law. The support $[a_*,K]$ forces $R\geq a_*$ and $C=K$ as above. Strict increase of the mean in the lower endpoint gives $R=a_*$ almost surely.
+\end{proof}
+
+The interval condition can often be checked before computing a single integral of $nw(n)$. We give a sufficient condition of this kind.
+
+\begin{prop}\label{elastic}
+Put $W(n)=\int_A^n w(u)\,du$. If $Ww'/w^2$ is increasing and positive or zero, then $\mu(a,b)$ is convex in $b$ for every $a$.
+\end{prop}
+
+\begin{proof}
+For $0<u<1$ define the quantile $y$ by $W(y)=(1-u)W(a)+uW(b)$. Differentiating twice with $a,u$ fixed gives
+\[
+ y_{bb}=\frac{u w(b)}{w(y)}
+       \left(\frac{w'(b)}{w(b)}-u w(b)\frac{w'(y)}{w(y)^2}\right).
+\]
+The function $(W-W(a))w'/w^2$ is increasing, being the product of $Ww'/w^2$ and $1-W(a)/W$. Comparing its values at $y$ and $b$ gives $y_{bb}\geq0$. Integrating the convex quantiles over $u$ proves the assertion.
+\end{proof}
+
+For $v(n)=(n+\alpha)^{1-p}$ with $p\geq1$ and $\alpha\geq0$ we obtain
+\[
+          \frac{Ww'}{w^2}=\frac{p-1}{p}
+             \left(1-\left(\frac{A+\alpha}{n+\alpha}\right)^p\right).
+\]
+This recovers Theorem~\ref{r4-5} by continuity at zero. Other examples are $v(n)=e^{-\gamma n}$ with $\gamma\geq0$ and positive decreasing concave speeds, since $Ww'/w^2=-Wv'$.
+
+The decreasing counterexample of Proposition~\ref{r4-4} can also be made analytic. Take $v(n)=1/(1+e^{n-11})$ and mix the intervals $[1,14]$, $[1,16]$ with equal sampled weights. We have
+\[
+ \mu(a,b)=\frac{(b^2-a^2)/2+(b-1)e^{b-11}-(a-1)e^{a-11}}
+                   {b-a+e^{b-11}-e^{a-11}} .
+\]
+In particular $\mu(0,15)<12.600$, while the mixed mean is between $12.621$ and $12.622$ and $\mu(1,15)>12.775$. These inequalities follow already from $2.71828<e<2.71829$. The support argument in Theorem~\ref{criterion} applies.
+
+\section{Measurable growth laws}\label{general}
+
+The proof above uses derivatives of the speed at a number of places. We show that the mean condition itself supplies the required regularity. This allows for singular behavior at an endpoint, which occurs even for $v(n)=n$.
+
+\begin{thm}\label{measurable}
+Suppose $0<w=1/v<\infty$ almost everywhere, with $w$ locally integrable in $(A,B)$. For endpoints in $[A,B]$ and finite mean cycle length, the conclusions of Theorem~\ref{criterion} hold with the convexity test on interior intervals. Condition (3) there is to be replaced by local absolute continuity of a representative of $w$ and the indicated inequality for almost every $b$ and all $A<a<b$.
+\end{thm}
+
+\begin{proof}
+The argument with a chord in Theorem~\ref{criterion} only requires continuity of $\mu$ and strict increase in the lower endpoint. One may use any interior lower endpoint to the left of $a$ in place of $A$ in that argument. This proves necessity.
+
+Suppose that $\mu(a,b)$ is convex in $b$ for each interior $a$. At every Lebesgue point $a$ of positive finite value we have
+\[
+                        \mu(a,a+h)=a+h/2+o(h).
+\]
+Thus $\mu(a,b)\geq(a+b)/2$, first for such $a$ and then for all interior intervals by continuity. Equivalently,
+\[
+                     \int_{-h}^h u w(x+u)\,du\geq0 .
+\]
+Multiply by $3\varphi(x)/(2h^3)$ with $\varphi\geq0$ smooth of compact support in $(A,B)$ and integrate over $x$. Changing variables and expanding $\varphi(y-u)$, the limit as $h\downarrow0$ is $-\int w\varphi'\geq0$. Thus $w$ has an increasing representative. We take it right continuous.
+
+For fixed $a$ the right derivative of the mean at $b$ is $w(b)(b-\mu(a,b))/I(a,b)$. This is increasing by convexity. At points of ordinary differentiability of $w$ we can differentiate the expression once more. With $q=w'/w$ and $J=\int_a^b(b-n)w(n)\,dn$ we obtain
+\[
+            q(b)\geq\frac{2w(b)}{I}-\frac I{J}
+                    =\frac{2w(b)J-I^2}{I J}.
+\]
+It suffices to do this simultaneously for rational $a$ and then use continuity in $a$. We still have to exclude a singular part in the measure $dw$.
+
+On a compact interior interval choose $0<c\leq w\leq D$. By changing the order of integration we have
+\[
+ \begin{aligned}
+ 2w(b)J-I^2
+   &=2\int_a^b w(n)\int_n^b(w(b)-w(u))\,du\,dn\\
+   &\geq c\int_{(a,b]}(u-a)^2\,dw(u).
+ \end{aligned}
+\]
+Taking $a=b-2h$ and using $I J\leq4D^2h^3$, we get
+\[
+           q(b)\geq\frac{c}{4D^2}\frac{w(b)-w(b-h)}h
+\]
+for almost every $b$ away from the boundary. Test this inequality again against $\varphi\geq0$ and let $h\downarrow0$. It follows that $dw\leq(4D^2/c)q\,db$ locally. This proves the claimed absolute continuity. Conversely, for a locally absolutely continuous representative the differential inequality implies convexity since the first derivative of the mean is locally absolutely continuous in $b$.
+
+We may now use the calculation of $H$ in Section~\ref{crit}. On a compact interior segment of a line the recovered lower endpoint is of class $C^1$, since $\mu_a>0$. On $a<t<b$ the derivative $\lambda m'+kDb'$ in the notation of that section is locally absolutely continuous. Indeed $w(b)$ is the only factor in this expression requiring more than differentiation of integrals, and $b$ is affine. The calculation of $H''$ and the comparison using the shorter interval hold almost everywhere. If $b$ is constant the first term of $H''$ suffices. The same matching of derivatives gives joint convexity.
+
+Finally $w$ is integrable near $A$ since it is increasing. Intervals ending at $B$ are possible only if $w$ is integrable there. In either case the domain $\mu(A,b)\leq m<b$ with the admissible upper endpoints is convex, and $H$ extends continuously to each admissible boundary interval. Jensen's inequality and the equality argument finish the proof.
+\end{proof}
+
+There is a last detail concerning Definition~\ref{r4-1}. In principle one could prescribe a measurable speed such that some parts of the count range cannot be crossed in finite time. The following result describes what happens in this case. It can be skipped if $1/v$ is locally integrable throughout the open interval.
+
+\begin{prop}\label{gaps}
+Let $O$ be the set of points of $(0,C_0)$ having a neighborhood on which $w=1/v$ is integrable. Assume that at least one cycle of finite duration exists. There is a least law for every feasible $(m,K)$ if and only if $O$ is an interval and the interval mean test holds there.
+\end{prop}
+
+\begin{proof}
+Every cycle of finite duration has its interior in one component of $O$. For a single component the result follows from Theorem~\ref{measurable}. Suppose that the least law always exists. The argument with two competing supports in Section~\ref{crit} applies within each component, hence $w$ is increasing there and the mean test holds.
+
+If there are several components, choose one with left endpoint $c$ and another component below it. The weight is integrable immediately to the right of $c$. No admissible interval can end at $c$ from below, since it would imply $c\in O$. No interval can cross $c$ either.
+
+Take $K=c$. At threshold $c+y$ in the upper component the largest possible difference between the threshold and the mean count is
+\[
+                    d(y)=c+y-\mu(c,c+y).
+\]
+This is positive and concave with $d(0)=0$ by continuity. It is strictly increasing on a sufficiently short interval $[0,2t]$, as follows by comparing its slopes with a chord ending at a fixed point to the right.
+
+Let $M(\alpha,t)$ be the supremum of $K-m$ at $K=c$ among laws supported in $[\alpha,c+t]$, or zero if none exist. We claim that
+\[
+                M(\alpha,t)=\sup\frac{ye+h d(y)}{h+y},
+ \qquad h=c-C_L,\qquad e=C_L-\mu(R_L,C_L),
+\]
+where the supremum uses all lower intervals with $R_L\geq\alpha$, $C_L<c$, and $0<y\leq t$. Indeed a pair of thresholds $c-h,c+y$ has sampled weights $y/(h+y),h/(h+y)$. Conversely, if $\pi_L,\pi_R$ are the two parts of the sampled law, the measures $h\,d\pi_L$ and $y\,d\pi_R$ have equal mass by the condition on $K$. Couple these two measures by a measure $\nu$. Then $(1/h+1/y)d\nu$ is a probability mixing the indicated pairs with exactly the original marginals. Replacing the upper remnant by $c$ can only increase the deficit, proving the claim.
+
+Fix one lower interval with $e>0$ and take $t$ small enough that $e>d(t)$. Thus $M(\alpha,t)>d(t)$ for some $\alpha$, whereas $M(\alpha,t)\leq c-\alpha$ as $\alpha\uparrow c$. The function $\max(M(\alpha,t),d(t))$ is decreasing and $1$-Lipschitz in $\alpha$. In fact, trimming a lower interval on the left by at most $\varepsilon$ raises its mean by at most $\varepsilon$, since $\mu_a=w(a)(\mu-a)/I\leq1$ for increasing $w$. An interval lost altogether has $e\leq\varepsilon$.
+
+Choose $\delta$ strictly between $d(t)$ and the initial supremum, avoiding the countably many values of constant intervals of this function. At the unique $\alpha$ with $M(\alpha,t)=\delta$, a maximizing sequence has $e\geq\delta-o(1)$ and $h$ bounded away from zero. Indeed if $h\to0$ along a subsequence, intervals of length at least $\delta/2$ end arbitrarily near $c$ and overlap in a single lower component. The weight is integrable at the left of that component and has infinite mass at $c$. Therefore the means tend uniformly to $c$ along this sequence, a contradiction.
+
+Replacing $y\leq t$ by $2t$ now raises the paired deficit by at least
+\[
+                  \frac{h}{h+2t}\big(d(2t)-d(t)\big)
+\]
+for all sufficiently late terms, since $e>d(t)$. Hence $M(\alpha,2t)>\delta$. By continuity and the choice of $\delta$, for small $\varepsilon>0$ we have
+\[
+ M(\alpha+\varepsilon,2t)>\delta,\quad M(\alpha-\varepsilon,t)>\delta,
+ \quad M(\alpha+\varepsilon,t)<\delta.
+\]
+In each of the first two intervals of allowed counts we can attain deficit $\delta$ by raising the remnants continuously, keeping the sampled weights fixed. A law below both would have to be supported in the intersection $[\alpha+\varepsilon,c+t]$, contrary to the last inequality.
+\end{proof}
+
+\section{Counts at a prescribed time}\label{phase}
+
+Consider now runs stopped at prescribed times. We go back to a fixed threshold $C$ and start each run at $s=0$ with $n_0$ atoms, where $Q=L(n_0)<\infty$. Let $X_1,X_2,\ldots$ be the successive cycle lengths, $X_k=L(R_k)$. So $Q$ is the time of the first collapse, and we denote by $B(x)$ the time from $x$ to the next point of the sequence $0,X_1,X_1+X_2,\ldots$ which is strictly bigger than $x$.
+
+\begin{prop}\label{r5-1}
+For $x\geq0$ we have $L(N(Q+x))=B(x)$. In particular, for $v=1$ the number of atoms is $N(Q+x)=C-B(x)$.
+\end{prop}
+
+\begin{proof}
+The next collapse after the time $Q+x$ takes place at the time $Q+x+B(x)$, and $L(n)$ is by definition the time needed to go from $n$ atoms to the collapse.
+\end{proof}
+
+So everything is read off the renewal process made by the cycle lengths. In the picture below the collapses are marked by dots, and $B(x)$ is the length of the arrow.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->] (-1.6,0) -- (10.4,0) node[right] {$s$};
+\foreach \x in {0,2.6,4.9,7.9} \fill[magenta] (\x,0) circle (2.2pt);
+\draw (-1.4,-0.1) -- (-1.4,0.1) node[above] {$0$};
+\node[below] at (0,-0.1) {$Q$};
+\draw (6,-0.1) -- (6,0.1) node[above] {$Q+x$};
+\draw[<->,blue,thick] (6,-0.3) -- (7.9,-0.3) node[midway,below] {$B(x)$};
+\draw[<->,brown] (0,0.8) -- (2.6,0.8) node[midway,above] {$X_1$};
+\draw[<->,brown] (2.6,0.8) -- (4.9,0.8) node[midway,above] {$X_2$};
+\draw[<->,brown] (4.9,0.8) -- (7.9,0.8) node[midway,above] {$X_3$};
+\end{tikzpicture}
+\end{center}
+
+For instance, as long as the second collapse cannot have happened, there is no memory loss at all.
+
+\begin{cor}\label{r5-2}
+If $x<X_1$ almost surely, then $N(Q+x)$ is obtained from the first remnant $R_1$ by deterministic growth during the time $x$. If the remnant is fixed, $N(s)$ is not random, at any time $s$.
+\end{cor}
+
+\begin{proof}
+In the first case $B(x)=X_1-x$, so $L(N(Q+x))=L(R_1)-x$. In the second case all the $X_k$ are equal to the same number, and $B(x)$ is not random.
+\end{proof}
+
+The lower bound of Theorem~\ref{r3-1} thus need not hold at a prescribed time. The sign of the skewness can change too. Immediately after the first collapse one can take $R/C$ equal to $0.2$ or $0.8$ with probabilities $0.9$ and $0.1$, giving a positive third central moment.
+
+If the law of $X$ is supported on no lattice $h\mathbb Z$, the renewal theorem gives convergence of $B(x)$ in law to the density $P(X>y)/E(X)$, as in Asmussen \cite{asm} and Feller \cite{fel}. For $v=1$ the following curves give the standard deviation of $N(Q+x)$ in units of $d$, for losses uniform with mean $d$ and relative standard deviation $c$. The dashed lines indicate the limiting values.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (10.6,0) node[right] {$x/d$};
+\draw[->] (0,0) -- (0,4.4);
+\foreach \x/\l in {1.25/1,2.5/2,3.75/3,5/4,6.25/5,7.5/6,8.75/7,10/8} \draw (\x,0) -- (\x,-0.08) node[below] {$\l$};
+\foreach \y/\l in {1.6/0.2,3.2/0.4} \draw (0,\y) -- (-0.08,\y) node[left] {$\l$};
+\draw[magenta,dashed] (0,2.378) -- (10,2.378);
+\draw[blue,dashed] (0,2.697) -- (10,2.697);
+\draw[magenta,very thick] plot coordinates {(0.00,0.80) (0.06,0.80) (0.12,0.80) (0.19,0.80) (0.25,0.80) (0.31,0.80) (0.38,0.80) (0.44,0.80) (0.50,0.80) (0.56,0.80) (0.62,0.80) (0.69,0.80) (0.75,0.80) (0.81,0.80) (0.88,0.80) (0.94,0.80) (1.00,0.80) (1.06,1.82) (1.12,2.78) (1.19,3.23) (1.25,3.38) (1.31,3.26) (1.38,2.85) (1.44,1.96) (1.50,1.13) (1.56,1.13) (1.62,1.13) (1.69,1.13) (1.75,1.13) (1.81,1.13) (1.88,1.13) (1.94,1.13) (2.00,1.13) (2.06,1.13) (2.12,1.22) (2.19,1.51) (2.25,1.92) (2.31,2.36) (2.38,2.76) (2.44,3.06) (2.50,3.20) (2.56,3.09) (2.62,2.82) (2.69,2.45) (2.75,2.06) (2.81,1.70) (2.88,1.46) (2.94,1.39) (3.00,1.39) (3.06,1.39) (3.12,1.39) (3.19,1.39) (3.25,1.41) (3.31,1.48) (3.38,1.62) (3.44,1.85) (3.50,2.14) (3.56,2.47) (3.62,2.76) (3.69,2.96) (3.75,3.04) (3.81,2.98) (3.88,2.81) (3.94,2.55) (4.00,2.25) (4.06,1.99) (4.12,1.79) (4.19,1.67) (4.25,1.62) (4.31,1.60) (4.38,1.59) (4.44,1.60) (4.50,1.63) (4.56,1.70) (4.62,1.84) (4.69,2.03) (4.75,2.27) (4.81,2.51) (4.88,2.72) (4.94,2.86) (5.00,2.92) (5.06,2.88) (5.12,2.76) (5.19,2.57) (5.25,2.36) (5.31,2.15) (5.38,1.98) (5.44,1.86) (5.50,1.80) (5.56,1.77) (5.62,1.76) (5.69,1.77) (5.75,1.80) (5.81,1.87) (5.88,1.98) (5.94,2.14) (6.00,2.32) (6.06,2.51) (6.12,2.67) (6.19,2.78) (6.25,2.83) (6.31,2.80) (6.38,2.71) (6.44,2.57) (6.50,2.41) (6.56,2.24) (6.62,2.10) (6.69,2.00) (6.75,1.93) (6.81,1.90) (6.88,1.89) (6.94,1.90) (7.00,1.93) (7.06,1.99) (7.12,2.08) (7.19,2.21) (7.25,2.36) (7.31,2.50) (7.38,2.62) (7.44,2.71) (7.50,2.75) (7.56,2.73) (7.62,2.66) (7.69,2.56) (7.75,2.43) (7.81,2.30) (7.88,2.19) (7.94,2.10) (8.00,2.04) (8.06,2.00) (8.12,1.99) (8.19,1.99) (8.25,2.02) (8.31,2.08) (8.38,2.16) (8.44,2.26) (8.50,2.37) (8.56,2.49) (8.62,2.58) (8.69,2.65) (8.75,2.68) (8.81,2.67) (8.88,2.62) (8.94,2.54) (9.00,2.44) (9.06,2.34) (9.12,2.24) (9.19,2.17) (9.25,2.11) (9.31,2.08) (9.38,2.06) (9.44,2.07) (9.50,2.10) (9.56,2.14) (9.62,2.21) (9.69,2.29) (9.75,2.38) (9.81,2.47) (9.88,2.55) (9.94,2.60) (10.00,2.63)};
+\draw[blue,very thick] plot coordinates {(0.00,2.00) (0.06,2.00) (0.12,2.00) (0.19,2.00) (0.25,2.00) (0.31,2.00) (0.38,2.00) (0.44,2.00) (0.50,2.00) (0.56,2.00) (0.62,2.00) (0.69,2.00) (0.75,2.11) (0.81,2.26) (0.88,2.39) (0.94,2.50) (1.00,2.60) (1.06,2.68) (1.12,2.75) (1.19,2.81) (1.25,2.85) (1.31,2.89) (1.38,2.91) (1.44,2.93) (1.50,2.93) (1.56,2.92) (1.62,2.88) (1.69,2.81) (1.75,2.70) (1.81,2.58) (1.88,2.54) (1.94,2.51) (2.00,2.49) (2.06,2.49) (2.12,2.50) (2.19,2.52) (2.25,2.56) (2.31,2.60) (2.38,2.65) (2.44,2.70) (2.50,2.74) (2.56,2.76) (2.62,2.78) (2.69,2.78) (2.75,2.78) (2.81,2.77) (2.88,2.76) (2.94,2.74) (3.00,2.73) (3.06,2.72) (3.12,2.70) (3.19,2.69) (3.25,2.68) (3.31,2.67) (3.38,2.66) (3.44,2.66) (3.50,2.65) (3.56,2.65) (3.62,2.65) (3.69,2.66) (3.75,2.67) (3.81,2.68) (3.88,2.70) (3.94,2.71) (4.00,2.72) (4.06,2.72) (4.12,2.73) (4.19,2.73) (4.25,2.72) (4.31,2.72) (4.38,2.71) (4.44,2.70) (4.50,2.70) (4.56,2.69) (4.62,2.69) (4.69,2.69) (4.75,2.68) (4.81,2.68) (4.88,2.68) (4.94,2.69) (5.00,2.69) (5.06,2.69) (5.12,2.69) (5.19,2.69) (5.25,2.70) (5.31,2.70) (5.38,2.70) (5.44,2.70) (5.50,2.70) (5.56,2.70) (5.62,2.70) (5.69,2.70) (5.75,2.70) (5.81,2.70) (5.88,2.70) (5.94,2.70) (6.00,2.70) (6.06,2.69) (6.12,2.69) (6.19,2.69) (6.25,2.69) (6.31,2.69) (6.38,2.69) (6.44,2.69) (6.50,2.69) (6.56,2.70) (6.62,2.70) (6.69,2.70) (6.75,2.70) (6.81,2.70) (6.88,2.70) (6.94,2.70) (7.00,2.70) (7.06,2.70) (7.12,2.70) (7.19,2.70) (7.25,2.70) (7.31,2.70) (7.38,2.70) (7.44,2.70) (7.50,2.70) (7.56,2.70) (7.62,2.70) (7.69,2.70) (7.75,2.70) (7.81,2.70) (7.88,2.70) (7.94,2.70) (8.00,2.70) (8.06,2.70) (8.12,2.70) (8.19,2.70) (8.25,2.70) (8.31,2.70) (8.38,2.70) (8.44,2.70) (8.50,2.70) (8.56,2.70) (8.62,2.70) (8.69,2.70) (8.75,2.70) (8.81,2.70) (8.88,2.70) (8.94,2.70) (9.00,2.70) (9.06,2.70) (9.12,2.70) (9.19,2.70) (9.25,2.70) (9.31,2.70) (9.38,2.70) (9.44,2.70) (9.50,2.70) (9.56,2.70) (9.62,2.70) (9.69,2.70) (9.75,2.70) (9.81,2.70) (9.88,2.70) (9.94,2.70) (10.00,2.70)};
+\node[magenta] at (10.6,1.95) {$c=0.1$};
+\node[blue] at (10.6,2.85) {$c=0.25$};
+\end{tikzpicture}
+\end{center}
+
+For small fluctuations the memory of the first collapse lasts for many cycles. A damping coefficient of the type below occurs in the small noise analysis of Pietras, Gallice and Schwalger \cite{pgs} for renewal models of neurons. Dombry and Rabehasaina \cite{dra} study expansions of renewal functions for a fixed law. In our problem the cycle law varies. The dephasing of the cycles is also of interest in connection with the lithium experiments and simulations of Gerton et al.\ \cite{gsp} and Duine and Stoof \cite{dst}.
+
+The coefficient of variation by itself cannot decide convergence at fixed noise. For instance $X=d(1\pm c)$ with equal probabilities and a uniform law of mean $d$ and standard deviation $cd$ have the same first two moments. For rational $0<c<1/\sqrt3$ the former retains a lattice phase. We use a complex exponential to follow this phase directly.
+
+\begin{thm}\label{exponential}
+Suppose $X$ is bounded. For every $z\in\mathbb C$ satisfying $E(e^{zX})=1$ we have
+\[
+                        E(e^{zB(x)})=e^{-zx}
+\]
+at all times $x\geq0$, including possible renewal times.
+\end{thm}
+
+\begin{proof}
+Put $S_0=0$, $S_j=X_1+\ldots+X_j$ and $\tau=\min\{j:S_j>x\}$. Then $S_\tau=x+B(x)$ and the process $e^{zS_j}$ is a martingale. Since
+\[
+              |e^{zS_{j\wedge\tau}}|\leq e^{|Re(z)|(x+\|X\|_\infty)}
+\]
+and $\tau$ is finite almost surely, stopping at $j\wedge\tau$ and letting $j\to\infty$ gives $E(e^{zS_\tau})=1$. This proves the formula.
+\end{proof}
+
+Near a constant cycle length $d$, the roots are easy to locate near $2\pi i k/d$. Following a root instead of replacing the random number of cycles by a deterministic one has the advantage that the error is controlled uniformly in time.
+
+\begin{thm}\label{phaseexp}
+Let $X=d(1+c\xi)$, where $\xi$ is bounded, $E(\xi)=0$, $E(\xi^2)=1$ and $E(\xi^3)=\gamma$. For each fixed integer $k$ put $\theta=2\pi k$ and $u=x/d$. Then
+\[
+ E(e^{i\theta B(x)/d})=
+ \exp\left(-i\theta u-\frac{\theta^2 c^2 u}{2}
+                   -\frac{i\theta^3\gamma c^3u}{6}\right)+O_k(c^2)
+\]
+as $c\downarrow0$, uniformly for all $x\geq0$. Omitting the cubic term gives a uniform error $O_k(c)$.
+\end{thm}
+
+\begin{proof}
+The conclusion is immediate for $k=0$. Otherwise, at $c=0$ the equation $E(e^{qX/d})=1$ has a simple root $i\theta$. In a neighborhood of this root the equation reads
+\[
+                    q+\log E(e^{cq\xi})=i\theta
+\]
+using the logarithm near $1$. By the analytic implicit function theorem and the Taylor expansion of the logarithm we have
+\[
+               q=i\theta+\frac{\theta^2c^2}{2}
+                    +\frac{i\theta^3\gamma c^3}{6}+O_k(c^4).
+\]
+Since $0<B(x)/d\leq1+c\|\xi\|_\infty$, replacing $q$ by $i\theta$ in $E(e^{qB(x)/d})$ costs $O_k(c^2)$. By Theorem~\ref{exponential} the original expectation equals $e^{-qu}$. The error in replacing $q$ in this last expression by its cubic expansion is bounded by a constant times
+\[
+                    c^4u e^{-\theta^2 c^2u/4}=O_k(c^2).
+\]
+Indeed the real part along the joining segment is at least $\theta^2c^2/4$ for small $c$. Omitting the cubic costs at most a constant times $c^3u e^{-\theta^2 c^2u/2}=O_k(c)$.
+\end{proof}
+
+In particular the amplitude of the first harmonic falls by a factor $e$ on the scale of $1/(2\pi^2c^2)$ cycles, about $5$ cycles when $c=0.1$. The time $d$ and the coefficient $c$ refer to the cycle durations. They can be read directly from the losses, up to a change of time units, when growth is constant.
+
+\begin{cor}\label{wrapped}
+As $c\downarrow0$, if $c^2x/d\to t\in(0,\infty)$ and the fractional part of $x/d$ tends to $\alpha$, then $B(x)/d$ converges in law to the fractional part of $\sqrt t Z-\alpha$, where $Z$ is standard Gaussian. If $c^2x/d\to\infty$, the limit is uniform on $[0,1]$.
+\end{cor}
+
+\begin{proof}
+Theorem~\ref{phaseexp} gives convergence of all the Fourier coefficients on the circle. In the first case they tend to $e^{-2\pi i k\alpha-2\pi^2k^2t}$, and in the second case all coefficients except the constant tend to zero. Since $B(x)/d$ lies in $(0,1+c\|\xi\|_\infty]$ and neither limiting law has an atom at the identified endpoints, the convergence holds on the real line as well.
+\end{proof}
+
+\section{Recovering the clock}\label{clock}
+
+Suppose now that laboratory time is known, but the cooling factor is unknown. The clock reads $x(t)=\int_{t_0}^t a(r)\,dr$ from a common first collapse at laboratory time $t_0$. We assume a calibrated speed $v$ and a fixed known threshold $C$. There is an unavoidable choice of units, since replacing $v$ by $\lambda v$ and $a$ by $a/\lambda$ leaves the trajectories unchanged.
+
+If we have a histogram at $t_0$ it gives the remnant law directly and therefore the law of $X=L(R)$. The question is whether later counts give the time elapsed on the clock. We first need a fact about the complex roots used above.
+
+\begin{lem}\label{root}
+For any positive bounded nonconstant random variable $X$ there exists $z$ with $Re(z)>0$ such that $E(e^{zX})=1$.
+\end{lem}
+
+\begin{proof}
+Put $F(z)=E(e^{zX})-1$. There are no roots with negative real part. On the imaginary axis a root $i\beta$ forces $e^{i\beta X}=1$ almost surely, by equality in the triangle inequality.
+
+If the support lies in no lattice $h\mathbb Z$, zero is therefore the only imaginary root. It is simple, since $F'(0)=E(X)>0$. If it were the only root, the Hadamard factorization theorem for entire functions of exponential type, see Boas \cite{boas}, would give $F(z)=z e^{\alpha z+\beta}$ for constants $\alpha,\beta$. This is impossible since $F(-r)\to-1$ as $r\to\infty$.
+
+Otherwise take the largest $h>0$ for which $X/h$ is integer valued. The polynomial $E(u^{X/h})-1$ has no root in the open unit disk and only the simple root $1$ on the circle, since the possible integers have greatest common divisor $1$. Its degree is at least $2$. A root outside the unit disk gives the desired $z$ by taking a logarithm and dividing by $h$.
+\end{proof}
+
+Let $N_t$ denote the count in laboratory time in this experiment. We can now recover the clock without locating the subsequent collapses of individual runs.
+
+\begin{thm}\label{clockrecovery}
+For known $v,C$ and bounded nonconstant $X$, the initial histogram at a common collapse and one complex mean per later observation determine the elapsed times. For any root as in Lemma~\ref{root} the formula is
+\[
+                    x(t)=-\frac{\log|E(e^{zL(N_t)})|}{Re(z)} .
+\]
+A continuous record determines $a(t)$ almost everywhere, and a finite record determines its integrals between observation times.
+\end{thm}
+
+\begin{proof}
+The initial histogram determines the root equation. By Theorem~\ref{exponential}, $E(e^{zL(N_t)})=e^{-zx(t)}$. Taking absolute values proves the formula. The remaining assertions follow from absolute continuity of the clock.
+\end{proof}
+
+When $X=d$ is constant, continuous observation still determines the clock by lifting $e^{-2\pi i x(t)/d}$ continuously from $x(t_0)=0$. Isolated samples can miss whole periods. There is also a limitation for a random $X$. If the complex mean $b$ is replaced by $\widehat b$ with $|\widehat b-b|\leq\varepsilon<|b|$, then
+\[
+ |\widehat x-x|\leq\frac{-\log(1-\varepsilon/|b|)}{Re(z)},\qquad
+ |b|=e^{-Re(z)x}.
+\]
+Thus this recovery is most useful early in the run.
+
+It is tempting to replace the complex mean by a few ordinary moments. Even with the initial law known this can fail on a whole interval.
+
+\begin{prop}\label{ordinary}
+For every positive integer $k$ there is a bounded nonconstant cycle law for which the first $k$ moments of $B(x)$ are constant on $0\leq x<1$. This can occur for constant growth, in which case the same assertion holds for the counts.
+\end{prop}
+
+\begin{proof}
+Keep a unit exponential distribution up to $1$, and replace its remaining mass $e^{-1}$ by the law of $1+Z$ with that weight. Choose a positive, finitely supported $Z$ with $E(Z^j)=j!$ for $1\leq j\leq k$. For example, when $k=2$ we may take $Z=2\pm\sqrt2$ with respective probabilities $(2\mp\sqrt2)/4$, which even matches the third moment.
+
+For completeness, to obtain $Z$ in general, take the monic orthogonal polynomial of degree $k$ for $e^{-u}\,du$ on $(0,\infty)$. It has $k$ simple positive roots, since otherwise multiplying it by the product of the linear factors at its interior sign changes contradicts orthogonality. Interpolate at those roots and integrate the interpolation polynomial. This formula is exact up to degree $2k-1$, by division by the orthogonal polynomial. The weights are positive by applying the formula to the squares of the interpolation basis polynomials, and sum to $1$.
+
+The resulting $X$ has the first $k$ moments of a unit exponential variable. For $0\leq x<1$ the expected number $U(x)$ of renewal points in $[0,x]$, counting the origin, is $1+x$. Indeed all convolutions up to this time agree with those of the exponential law. Put $G_j(x)=E(B(x)^j)$ and $G_0=1$. Between renewals the residual decreases at unit speed, and each renewal contributes a fresh $j$-th power. Consequently
+\[
+           G_j(x)=E(X^j)U(x)-j\int_0^xG_{j-1}(s)\,ds .
+\]
+Induction gives $G_j(x)=j!$ for $j\leq k$ on this interval. Take $v=1$ and $C$ at least the largest cycle length to realize the example.
+\end{proof}
+
+In this example two increasing clocks that agree outside the interval but run differently inside it give identical moment curves. In contrast, with the clock calibrated in advance a single ordinary mean will often suffice to identify the unknown remnant law.
+
+\section{Recovery from the mean time left}\label{recovery}
+
+We work again in clock time, from a common collapse at $Q$, with a known speed and threshold. No initial histogram is assumed. Let $P$ denote the probability law of $X=L(R)$, let $H$ be its distribution function, and write $\mu=E(X)$. With $S_j$ as in Section~\ref{phase}, the renewal measure and its cumulative function are
+\[
+             \mathcal U_P=\sum_{j\geq0}P^{*j},\qquad
+             U(x)=\mathcal U_P([0,x])=\sum_{j\geq0}P(S_j\leq x).
+\]
+Here $P^{*0}=\delta_0$, the point mass at zero. These sums are locally finite since $P(S_j\leq x)\leq e^{x} E(e^{-X})^j$ and $E(e^{-X})<1$. The following identity is classical.
+
+\begin{thm}\label{r6-1}
+We have $x+E(B(x))=E(X)\,U(x)$, for any $x\geq0$.
+\end{thm}
+
+\begin{proof}
+Let $\tau$ be the number of points which are at most $x$. The first point after $x$ is $X_1+\ldots+X_\tau$, so it equals $x+B(x)$. Since $\tau$ is a stopping time with mean $U(x)$, Wald's identity as in Feller \cite{fel} gives the result.
+\end{proof}
+
+For unit growth the losses and the cycle lengths agree. Here is $E(B(x))$ in units of $d$ for fixed losses $d$ and for uniform losses of mean $d$ and relative standard deviation $0.1$ or $0.25$. In the deterministic case the upper point belongs to the graph at each renewal.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (10.6,0) node[right] {$x/d$};
+\draw[->] (0,0) -- (0,4);
+\foreach \x/\l in {1.25/1,2.5/2,3.75/3,5/4,6.25/5,7.5/6,8.75/7,10/8} \draw (\x,0) -- (\x,-0.08) node[below] {$\l$};
+\foreach \y/\l in {1.75/0.5,3.5/1} \draw (0,\y) -- (-0.08,\y) node[left] {$\l$};
+\foreach \k in {0,...,7} \draw[brown] (1.25*\k,3.5) -- (1.25*\k+1.25,0);
+\foreach \k in {1,...,8} {
+ \draw[brown,fill=white] (1.25*\k,0) circle (1.3pt);
+ \fill[brown] (1.25*\k,3.5) circle (1.3pt);}
+\draw[magenta,very thick] plot coordinates {(0.00,3.50) (0.06,3.32) (0.12,3.15) (0.19,2.98) (0.25,2.80) (0.31,2.62) (0.38,2.45) (0.44,2.27) (0.50,2.10) (0.56,1.93) (0.62,1.75) (0.69,1.57) (0.75,1.40) (0.81,1.22) (0.88,1.05) (0.94,0.88) (1.00,0.70) (1.06,0.76) (1.12,1.09) (1.19,1.42) (1.25,1.75) (1.31,2.08) (1.38,2.41) (1.44,2.74) (1.50,2.80) (1.56,2.62) (1.62,2.45) (1.69,2.27) (1.75,2.10) (1.81,1.93) (1.88,1.75) (1.94,1.57) (2.00,1.40) (2.06,1.22) (2.12,1.08) (2.19,1.01) (2.25,1.01) (2.31,1.09) (2.38,1.24) (2.44,1.46) (2.50,1.75) (2.56,2.04) (2.62,2.26) (2.69,2.41) (2.75,2.49) (2.81,2.49) (2.88,2.42) (2.94,2.27) (3.00,2.10) (3.06,1.93) (3.12,1.75) (3.19,1.58) (3.25,1.42) (3.31,1.29) (3.38,1.20) (3.44,1.15) (3.50,1.16) (3.56,1.23) (3.62,1.37) (3.69,1.55) (3.75,1.75) (3.81,1.95) (3.88,2.13) (3.94,2.27) (4.00,2.34) (4.06,2.35) (4.12,2.30) (4.19,2.21) (4.25,2.08) (4.31,1.92) (4.38,1.76) (4.44,1.61) (4.50,1.47) (4.56,1.36) (4.62,1.29) (4.69,1.26) (4.75,1.28) (4.81,1.34) (4.88,1.45) (4.94,1.59) (5.00,1.75) (5.06,1.91) (5.12,2.05) (5.19,2.16) (5.25,2.22) (5.31,2.24) (5.38,2.21) (5.44,2.14) (5.50,2.03) (5.56,1.91) (5.62,1.77) (5.69,1.64) (5.75,1.53) (5.81,1.43) (5.88,1.37) (5.94,1.35) (6.00,1.37) (6.06,1.42) (6.12,1.51) (6.19,1.62) (6.25,1.75) (6.31,1.88) (6.38,1.99) (6.44,2.08) (6.50,2.13) (6.56,2.15) (6.62,2.13) (6.69,2.07) (6.75,1.99) (6.81,1.89) (6.88,1.78) (6.94,1.67) (7.00,1.57) (7.06,1.50) (7.12,1.45) (7.19,1.43) (7.25,1.44) (7.31,1.49) (7.38,1.56) (7.44,1.65) (7.50,1.75) (7.56,1.85) (7.62,1.94) (7.69,2.01) (7.75,2.06) (7.81,2.08) (7.88,2.06) (7.94,2.02) (8.00,1.96) (8.06,1.87) (8.12,1.78) (8.19,1.69) (8.25,1.61) (8.31,1.55) (8.38,1.51) (8.44,1.49) (8.50,1.50) (8.56,1.54) (8.62,1.59) (8.69,1.67) (8.75,1.75) (8.81,1.83) (8.88,1.91) (8.94,1.97) (9.00,2.00) (9.06,2.02) (9.12,2.01) (9.19,1.98) (9.25,1.92) (9.31,1.86) (9.38,1.78) (9.44,1.71) (9.50,1.64) (9.56,1.59) (9.62,1.56) (9.69,1.54) (9.75,1.55) (9.81,1.58) (9.88,1.62) (9.94,1.68) (10.00,1.75)};
+\draw[blue,very thick] plot coordinates {(0.00,3.50) (0.06,3.32) (0.12,3.15) (0.19,2.98) (0.25,2.80) (0.31,2.62) (0.38,2.45) (0.44,2.27) (0.50,2.10) (0.56,1.93) (0.62,1.75) (0.69,1.57) (0.75,1.53) (0.81,1.56) (0.88,1.59) (0.94,1.61) (1.00,1.64) (1.06,1.67) (1.12,1.70) (1.19,1.72) (1.25,1.75) (1.31,1.78) (1.38,1.80) (1.44,1.83) (1.50,1.87) (1.56,1.92) (1.62,1.98) (1.69,2.05) (1.75,2.13) (1.81,2.16) (1.88,2.06) (1.94,1.98) (2.00,1.91) (2.06,1.85) (2.12,1.80) (2.19,1.76) (2.25,1.74) (2.31,1.72) (2.38,1.73) (2.44,1.74) (2.50,1.77) (2.56,1.81) (2.62,1.84) (2.69,1.86) (2.75,1.88) (2.81,1.89) (2.88,1.90) (2.94,1.90) (3.00,1.90) (3.06,1.90) (3.12,1.90) (3.19,1.89) (3.25,1.89) (3.31,1.89) (3.38,1.88) (3.44,1.88) (3.50,1.87) (3.56,1.86) (3.62,1.84) (3.69,1.83) (3.75,1.82) (3.81,1.82) (3.88,1.83) (3.94,1.83) (4.00,1.84) (4.06,1.85) (4.12,1.86) (4.19,1.86) (4.25,1.87) (4.31,1.88) (4.38,1.88) (4.44,1.88) (4.50,1.88) (4.56,1.87) (4.62,1.87) (4.69,1.87) (4.75,1.86) (4.81,1.86) (4.88,1.86) (4.94,1.86) (5.00,1.85) (5.06,1.85) (5.12,1.85) (5.19,1.85) (5.25,1.85) (5.31,1.85) (5.38,1.85) (5.44,1.85) (5.50,1.86) (5.56,1.86) (5.62,1.86) (5.69,1.86) (5.75,1.86) (5.81,1.86) (5.88,1.86) (5.94,1.86) (6.00,1.86) (6.06,1.86) (6.12,1.86) (6.19,1.86) (6.25,1.86) (6.31,1.86) (6.38,1.86) (6.44,1.86) (6.50,1.86) (6.56,1.86) (6.62,1.86) (6.69,1.86) (6.75,1.86) (6.81,1.86) (6.88,1.86) (6.94,1.86) (7.00,1.86) (7.06,1.86) (7.12,1.86) (7.19,1.86) (7.25,1.86) (7.31,1.86) (7.38,1.86) (7.44,1.86) (7.50,1.86) (7.56,1.86) (7.62,1.86) (7.69,1.86) (7.75,1.86) (7.81,1.86) (7.88,1.86) (7.94,1.86) (8.00,1.86) (8.06,1.86) (8.12,1.86) (8.19,1.86) (8.25,1.86) (8.31,1.86) (8.38,1.86) (8.44,1.86) (8.50,1.86) (8.56,1.86) (8.62,1.86) (8.69,1.86) (8.75,1.86) (8.81,1.86) (8.88,1.86) (8.94,1.86) (9.00,1.86) (9.06,1.86) (9.12,1.86) (9.19,1.86) (9.25,1.86) (9.31,1.86) (9.38,1.86) (9.44,1.86) (9.50,1.86) (9.56,1.86) (9.62,1.86) (9.69,1.86) (9.75,1.86) (9.81,1.86) (9.88,1.86) (9.94,1.86) (10.00,1.86)};
+\node[magenta] at (10.6,2.1) {$c=0.1$};
+\node[blue] at (10.6,1.5) {$c=0.25$};
+\node[brown] at (0.9,3.7) {$c=0$};
+\end{tikzpicture}
+\end{center}
+
+In order to obtain such a curve from experiments, one has to convert each count $N$ into the time left $L(N)$, and only then take the average. The program {\tt inversion.py} checks the identity of Theorem~\ref{r6-1}, and recovers a law of losses from such a curve alone.
+
+\begin{thm}\label{r6-2}
+Let $v,C$ be known. Then the function $G(x)=E(L(N(Q+x)))$, for $x$ between $0$ and $L(0)$, determines the law of the remnant.
+\end{thm}
+
+\begin{proof}
+By Proposition~\ref{r5-1} we have $G(x)=E(B(x))$, and in particular $G(0)=E(X)$. So Theorem~\ref{r6-1} gives $U(x)=(x+G(x))/G(0)$ for the same values of $x$. Now the measure $dU$ is the sum of all the convolution powers of the law $P$ of $X$, so that $(\delta_0-P)*dU=\delta_0$. Thus $U$, on an interval $[0,T]$, determines $P$ on this interval. Finally $X=L(R)\leq L(0)$, so we know the whole law of $X$, and therefore that of $R$. When $L(0)=\infty$, the same argument applies on every finite interval.
+\end{proof}
+
+The inversion of the renewal measure here is local. Indeed convolution of measures supported in $[0,\infty)$ up to time $T$ uses only their restrictions to $[0,T]$. Convolution of two candidate inverse identities with the other inverse proves uniqueness on that interval.
+
+An exact curve is an idealization. A useful feature of this inverse problem is that the errors in the recovered distribution function can be bounded directly in terms of the errors in the mean, without taking a derivative.
+
+\begin{thm}\label{r7-2}
+Take $2$ collapse models with the same growth law, and for $i=1,2$ let $H_i$ be the distribution function of the cycle length, $\mu_i$ its mean, and $G_i$ the mean time left. Then for any $T\geq0$ we have
+$$\sup_{[0,T]}|H_1-H_2|\leq\frac{4}{\max(\mu_1,\mu_2)}\sup_{[0,T]}|G_1-G_2|$$
+with suprema taken over the full interval, including time zero.
+\end{thm}
+
+\begin{proof}
+Let $P_i$ be the law of the cycle length, and $A_i=\delta_0-P_i$, a signed measure. Then $A_i*(x+G_i)=\mu_i$ on $[0,\infty)$, by Theorem~\ref{r6-1}, all functions vanishing on negative numbers. So, with $g=G_1-G_2$,
+$$A_1*A_2*g=\mu_1(1-H_2)-\mu_2(1-H_1)=\mu_2(H_1-H_2)+(\mu_1-\mu_2)(1-H_2)$$
+and we may assume $\mu_2\geq\mu_1$. Let $\varepsilon$ be the supremum of $|g|$ on $[0,T]$. Then $|\mu_1-\mu_2|=|g(0)|\leq\varepsilon$. Also $A_1*A_2=\delta_0-P_1-P_2+P_1*P_2$, so the left-hand side above is at most $(1+H_1+H_2+H_2)\varepsilon$ at any point of $[0,T]$. So $\mu_2|H_1-H_2|$ is at most $(1+H_1+2H_2)\varepsilon+(1-H_2)\varepsilon$, which is at most $4\varepsilon$.
+\end{proof}
+
+We can determine the optimal constant by considering small perturbations of nearly deterministic cycles. The following example is also a test of the estimate in a range where random examples seldom come close to equality.
+
+\begin{thm}\label{four}
+The factor $4$ in Theorem~\ref{r7-2} is optimal even for positive integer cycle lengths bounded by $6$, with the same first and second moments. This holds both on $[0,6]$ and on the whole half-line.
+\end{thm}
+
+\begin{proof}
+Identify the laws with their probability generating polynomials. Take $0<\eta<1/42$, and put
+\[
+ P(z)=(1-\eta)z+\frac{\eta}{6}\sum_{j=1}^6 z^j,\quad
+ f(z)=z-z^2+z^3,\quad P'(z)=P(z)+\eta^2(1-z)^3 f(z).
+\]
+Here the prime denotes a second law. The perturbing polynomial has coefficients $1,-4,7,-7,4,-1$ starting in degree $1$, so these are probability laws with the same first two moments and mean $\mu=1+5\eta/2$. They are realized with $v=1$ and $C=6$.
+
+The difference of the distribution functions at the integers has generating series $\eta^2(1-z)^2 f(z)$. Its coefficients from degree $1$ to $5$ are $\eta^2$ times $1,-3,4,-3,1$. Thus the supremum of the difference in absolute value is $4\eta^2$.
+
+Put $B_P=(1-P)/(1-z)$ and similarly for $P'$. The generating series of $U(n)$ is $1/((1-z)(1-P(z)))$, so Theorem~\ref{r6-1} gives
+\[
+       \sum_{n\geq0}(G_{P'}(n)-G_P(n))z^n=\frac{\mu\eta^2 f(z)}{B_P(z)B_{P'}(z)} .
+\]
+In the norm given by the sum of absolute coefficients, both denominator factors are $1+O(\eta)$. Their reciprocals tend to $1$ by the geometric series. Consequently the supremum of the mean difference divided by $\mu\eta^2$ tends to $1$, the largest absolute coefficient of $f$. Between successive integers the difference of the means is constant. The same limit holds on $[0,6]$, proving both assertions.
+\end{proof}
+
+In practice the means are known only at finitely many times, and then a uniform bound on the distribution functions is impossible. Indeed, take a gap of the grid inside $(T/2,T)$, and points $a-b,a,a+b$ in it. The cycle length equal to $a$, and the one equal to $a\pm b$ with probabilities $1/2$, give the same values of $G$ at all the grid points, while their distribution functions differ by $1/2$. Here are the $2$ functions, for $T=1$, with the grid marked by dots.
+
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=2.6cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (1.1,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,1.05) node[left] {$G$};
+\foreach \x/\l in {0.6/a-b,0.75/a,0.9/a+b} \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
+\draw[magenta,very thick] (0,0.75) -- (0.75,0) (0.75,0.75) -- (1,0.5);
+\draw[blue,very thick,dashed] (0,0.75) -- (0.6,0.15) (0.6,0.45) -- (0.9,0.15) (0.9,0.6) -- (1,0.5);
+\foreach \x/\y in {0/0.75,0.14/0.61,0.28/0.47,0.42/0.33,0.55/0.2,0.95/0.55,1/0.5} \fill (\x,\y) circle (1.7pt);
+\end{tikzpicture}
+\end{center}
+
+Note that the $2$ laws here are close as soon as $b$ is small, in the sense that mass has been moved only by $b$. The right notion is therefore the Wasserstein distance, $W_1=\int|H_1-H_2|$.
+
+\begin{thm}\label{r7-3}
+Suppose both cycle lengths are at most $T$. On a grid from $0$ to $T$ with steps at most $s$, assume $|G_1-G_2|\leq\varepsilon$ at the grid points. Then
+\[
+     W_1\leq\varepsilon+\frac{4T(\varepsilon+2s)}{\max(\mu_1,\mu_2)}
+\]
+for the Wasserstein distance between the cycle laws. The order in $s$ cannot be improved even for exact observations.
+\end{thm}
+
+\begin{proof}
+The functions $\Phi_i(x)=x+G_i(x)$ are increasing, from $\mu_i$ to at most $2T$. On a grid interval $[a,b]$ we have
+\[
+ |G_1(x)-G_2(x)|\leq\varepsilon+
+       \sum_{i=1}^2(\Phi_i(x)-\Phi_i(a)).
+\]
+There is the analogous bound using the increments from $x$ to $b$. Averaging the two and integrating gives
+\[
+           \int_0^T |G_1-G_2|\leq T\varepsilon+
+                \frac{s}{2}(4T-\mu_1-\mu_2)\leq T\varepsilon+2Ts .
+\]
+Assume $\mu_2\geq\mu_1$. Integrate the identity for $A_1*A_2*g$ in Theorem~\ref{r7-2}, using that $A_1*A_2$ has total variation at most $4$, $\int_0^T(1-H_2)=\mu_2$ and $|\mu_1-\mu_2|\leq\varepsilon$. This gives $\mu_2 W_1\leq 4(T\varepsilon+2Ts)+\varepsilon\mu_2$.
+
+For optimality of the order take two distinct grid cells $[a,a+s]$ and $[b,b+s]$ above $T/2$. Give equal weights to $a+\rho,b+s-\rho$ in one law and to $a+s-\rho,b+\rho$ in the other, with $0<\rho<s/2$. The means and the distribution functions at all grid points coincide. Since no second renewal is possible by time $T$, $U(x)=1+H(x)$ there and the observed means coincide. Yet $W_1=s-2\rho$.
+\end{proof}
+
+These estimates concern time units. To transfer the last estimate to atoms when $v\leq V$, observe that $L^{-1}$ is $V$-Lipschitz. Coupling the cycle times and mapping them back to counts multiplies their Wasserstein distance by at most $V$. No such speed factor is needed for the sup distance between distribution functions, by monotonicity and continuity of $L^{-1}$.
+
+\section{Recovery from the mean count}\label{counts}
+
+Suppose that only the mean $M(x)=E(N(Q+x))$ has been recorded. For $v=1$ we have $G=C-M$. Another simple situation is when the expectation of the growth speed can be computed from the mean count.
+
+\begin{thm}\label{r6-3}
+Let $v(n)=\alpha+\beta n$ be positive on $(0,C]$, with $\alpha,\beta$ known. Then the mean number of atoms $M(x)=E(N(Q+x))$, for $x$ between $0$ and $L(0)$, determines the law of the remnant.
+\end{thm}
+
+\begin{proof}
+Follow a run from the first collapse on. The number of atoms is $C$, plus the total growth, minus the losses $C-R_j$ of the collapses which took place, including the one at time $Q$. Whether the $j$-th collapse took place before the time $Q+x$ depends only on the previous remnants, so it is independent of $R_j$. Since the mean number of collapses is $U(x)$, and $E(R)=M(0)$, this gives
+$$\big(C-M(0)\big)U(x)=C-M(x)+\int_0^xE\big(v(N(Q+s))\big)ds$$
+for any growth law. Now if $v$ is affine, $E(v(N(Q+s)))=\alpha+\beta M(s)$, so the function $M$ gives the function $U$, and we conclude as in the proof of Theorem~\ref{r6-2}.
+\end{proof}
+
+The general question is whether two different cycle laws can give the same curve of expectations of a known increasing function of the residual time. Related characterization results of Gupta and Gupta \cite{gg} and Rao, Sapatinas and Shanbhag \cite{rss} treat the special case of a constant expectation. We will compare two arbitrary curves.
+
+Write $T=L(0)$ and change from the count to its deficit from the threshold. In time coordinates this amounts to putting
+\[
+ h(y)=C-L^{-1}(y),\qquad D_P(x)=C-M(x)=E_P(h(B(x))).
+\]
+If $T<\infty$ extend $h$ by the constant $C$ past $T$. For negative $x$ extend $D_P(x)$ by $h(-x)$, independently of $P$. The purpose of this convention is that the first cycle equation becomes
+\[
+                    D_P(x)=E_P(D_P(x-X)),\qquad x\geq0 .
+\]
+Indeed the event $X>x$ contributes $h(X-x)$, and after the first renewal the process starts afresh. With the specified past there is just one bounded solution. Iterating the difference of two solutions $n$ times bounds it by a constant times $P(S_n\leq x)$, which tends to zero.
+
+\begin{thm}\label{increasing}
+For known $C$ and increasing $v$, the function $M$ on $[0,T]$, with $T=L(0)$ possibly infinite, determines the law of $R$. If $v\geq v_0>0$, then for $2$ cycle laws with distribution functions $H_i$ and means $\mu_i$ we have
+\[
+             \sup |H_1-H_2|\leq
+             \frac{4}{v_0\max(\mu_1,\mu_2)}\sup_{[0,T]}|M_1-M_2| .
+\]
+The factor $4$ is optimal over this class.
+\end{thm}
+
+\begin{proof}
+The function $h$ is concave, with decreasing derivative $w(y)=v(C-h(y))$ almost everywhere before $T$ and zero afterwards. Here $w$ is a speed in the time coordinate. For a law $P$ put
+\[
+ q(y)=E_P(h(y+X)-h(y)),\qquad y\geq0 .
+\]
+We have $q(0)>0$, $q$ decreases to zero and
+\[
+       \nu(dy)=-\frac{q'(y)}{q(0)}\,dy
+              =\frac{w(y)-E_P(w(y+X))}{q(0)}\,dy
+\]
+is a probability law. This follows by integrating the derivatives of the absolutely continuous functions in the difference defining $q$. In particular, with convolution against the two-sided function $D_P$,
+\[
+ g_P(x)=((\delta_0-P)*D_P)(x)
+       =\begin{cases}0&x\geq0,\\-q(-x)&x<0.\end{cases}
+\]
+
+Let $P'$ be a second cycle law. With the renewal measure of Section~\ref{recovery} put
+\[
+                J=\mathcal U_P*(P'-P),\qquad A(x)=J((0,x])
+\]
+for $x\geq0$, and $A(x)=0$ for $x<0$. These objects are locally finite and locally bounded, respectively. Neither law puts mass at zero. The identity $J-P*J=P'-P$ gives
+\[
+                  A-P*A=H_{P'}-H_P .
+\]
+Thus we need to control the oscillation of $A$.
+
+Suppose first $T<\infty$. Telescoping the renewal sum gives $\mathcal U_P*g_P=D_P-C$, since the remainder $E_P(D_P(x-S_n))$ tends to $C$. All integrals here are local because $g_P$ vanishes below $-T$. For $x\geq0$ this gives
+\[
+ \begin{aligned}
+ (J*g_P)(x)&=((P'-P)*D_P)(x)\\
+            &=((\delta_0-P')*(D_{P'}-D_P))(x).
+ \end{aligned}
+\]
+On the other hand $g_P(x-t)$ vanishes for $t\leq x$ and equals $-q(t-x)$ for $t>x$. Using $q(y)=q(0)\nu((y,\infty))$ and interchanging the integrals yields
+\[
+       (J*g_P)(x)=q(0)\left(A(x)-\int A(x+y)\,\nu(dy)\right).
+\]
+The strict inequality $t>x$ accounts for a possible atom of $J$ at $x$.
+
+Here is a way of using the two identities. From $x\in[0,T]$ add an independent $Y$ with law $\nu$. If $x+Y>T$, subtract independent cycle times of law $P$ until the result is at most $T$. Denote the law of the returned point by $K(x,du)$ and write $KA(x)=\int A(u)K(x,du)$. The return is almost sure and only visits $[0,2T]$. Since $A(x)=E_P(A(x-X))$ for $x>T$, bounded iteration shows that
+\[
+        KA(x)=\int A(x+y)\,\nu(dy),\qquad
+        \|A-KA\|_{[0,T]}\leq\frac{2\varepsilon}{q(0)},
+\]
+where $\varepsilon=\sup_{[0,T]}|M_P-M_{P'}|$ and the norm is the supremum. We used here that the two pasts agree.
+
+There is a probability law common to all these returns. Let $W$ have the equilibrium residual density $P(X>u)/\mu$ with $\mu=E_P(X)$, and let $\rho$ be the law of $T-W$. If we start the addition with law $\rho$ in place of $\nu$, then the returned point has law $\rho$ for every $x$. In fact it is $T$ minus the residual at time $x$ of a process whose initial waiting time is $W$ and whose subsequent waiting times have law $P$.
+
+To check this directly, put $S(u)=P(X>u)$ for $u\geq0$, and let $r(t)=E_P(\varphi(X-t)1_{X>t})$ for a bounded test function $\varphi$. The ordinary residual expectation is $\mathcal U_P*r$. Conditioning on $W$ gives for the delayed expectation, multiplied by $\mu$,
+\[
+ \int_0^\infty\varphi(y)S(x+y)\,dy+(S*\mathcal U_P*r)(x).
+\]
+The identity $S*\mathcal U_P=1$ on $[0,\infty)$ follows by locating the current cycle. The last term is therefore
+\[
+              \int_0^x r(t)\,dt=\int_0^\infty \varphi(y)(S(y)-S(x+y))\,dy .
+\]
+Adding proves the assertion. A renewal exactly at $x$ has probability zero for this delayed process.
+
+For almost every $0<y<T$ we have
+\[
+        \nu(dy)\geq\frac{w(y)P(X>T-y)}{q(0)}\,dy
+                   =\frac{\mu w(y)}{q(0)}\rho(dy).
+\]
+Indeed on $X>T-y$ the derivative $w(y+X)$ vanishes. Hence $\rho$ is absolutely continuous with respect to $\nu$ and, after the return, with respect to every $K(x,\cdot)$. If the traces agree, $A=KA$ is continuous on $[0,T]$ by convolution with the density of $\nu$. At a maximum the returned values of $A$ equal the maximum almost surely and thus $\rho$-almost surely. The same holds for a minimum. The two values coincide, and $A(0)=0$ gives $A=0$ on $[0,T]$.
+
+If $v\geq v_0>0$, we have $K(x,\cdot)\geq p\rho$ with $p=v_0\mu/q(0)$. Writing $osc(A)=\sup_{[0,T]}A-\inf_{[0,T]}A$, we get
+\[
+      osc(KA)\leq(1-p)osc(A),\qquad
+      osc(A)\leq(1-p)osc(A)+4\varepsilon/q(0).
+\]
+Since $A(0)=0$, it follows that $\sup|H_{P'}-H_P|\leq osc(A)\leq4\varepsilon/(v_0\mu)$. We can use the larger mean as $\mu$. Optimality follows from Theorem~\ref{four} at constant speed.
+
+It remains to consider $T=\infty$ with identical mean curves. For each fixed $b>0$ the renewal mass of $[t,t+b]$ is bounded by that of $[0,b]$, by conditioning on the first renewal at or after $t$. Thus $|J|$ has uniformly bounded mass on intervals of length $b$. Also
+\[
+     \int_0^\infty q(y)\,dy=E_P\int_0^X(C-h(u))\,du\leq C\mu .
+\]
+This follows by integrating the translated difference on finite intervals and using $h(y)\to C$. As $q$ decreases, the convolutions against $g_P$ converge absolutely, even with $\mathcal U_P*(P+P')$. Telescoping again gives $\mathcal U_P*g_P=D_P-C$. The law $\nu$ has finite mean $\int_0^\infty q(y)\,dy/q(0)$. Thus the same identities, with $A$ of at most linear growth, give
+\[
+                       A(x)=E(A(x+Y)),\qquad x\geq0 .
+\]
+
+For each $b>0$ the function $f_b(x)=A(x+b)-A(x)$ is bounded and satisfies this same equation. We recall why the total variation distance between $\nu^{*n}$ and any fixed translate tends to zero. Restrict the density of $\nu$ to a bounded, compactly supported subdensity of positive mass. Its self-convolution is continuous and positive somewhere, so $\nu^{*2}$ contains a uniform interval component of positive weight. In independent pairs the number $j$ of such components tends to infinity in probability.
+
+The density of a sum of $j$ such uniforms is symmetric and unimodal about its center, with supremum $O(j^{-1/2})$. Unimodality follows by averaging on a sliding interval. For the supremum, Fourier inversion for $j\geq2$ gives a bound by a constant times
+\[
+                     \int_{\mathbb R}|\sin u/u|^j\,du=O(j^{-1/2}),
+\]
+using a Gaussian bound near zero and an integrable square times a geometric factor elsewhere. Translation by $r$ costs in $L^1$ at most $2|r|$ times the supremum, by unimodality. Convolution with the remaining summands contracts this distance, proving the claim by averaging over $j$.
+
+Iterating the equation for $f_b$ from any two starting points now makes their values identical. Consequently $A(x+b)-A(x)=A(b)$. Local boundedness gives $A(x)=cx$, and $0<E(Y)<\infty$ forces $c=0$ in the original equation. This proves uniqueness also on the half-line.
+\end{proof}
+
+\section{Different remnants with the same mean counts}\label{different}
+
+A decreasing speed gives a convex function $h$ before the cutoff $T$. The averaging measure in the last proof can then change sign. We show that the loss of uniqueness in this direction can be exact, even if all the data and the growth law are very regular.
+
+We construct the speed in the time coordinate. For any positive continuous $w$ on $[0,4]$, put
+\[
+             h(y)=\int_0^{\min(y,4)} w(t)\,dt,\qquad C=h(4),
+             \qquad v(C-h(y))=w(y)\quad(0\leq y\leq4).
+\]
+Thus $L(C-h(y))=y$ on $[0,4]$. The correspondence $R=C-h(X)$ turns any probability law on $(0,4]$ into a remnant law. In particular $D_P(x)$ from Section~\ref{counts} equals $E_P(h(B(x)))$.
+
+\begin{lem}\label{cancel}
+Let $P$ be a cycle law on $(0,4]$, and suppose $E_P(e^{zX})=1$ with $Re(z)>0$. Define
+\[
+ \delta(t)=Re\,E_P(e^{z(X-t)}1_{X>t}),\qquad
+ \kappa(t)=\int_0^t e^{-z(t-u)}P(X>u)\,du .
+\]
+If $\int_0^4 w(t)\kappa(t)\,dt=0$, then every probability law of the form $P'=P+\varepsilon\delta(t)\,dt$ on $(0,4]$, with $\varepsilon\ne0$, gives the same mean counts at every time as $P$, but a different mean cycle length.
+\end{lem}
+
+\begin{proof}
+With $J(t)=Re(e^{-zt})$ for $t\geq0$, extended by zero before zero, the root condition gives $\delta=J-P*J$ on the half-line. In particular $|\delta|\leq2$. The perturbation vanishes for $t\geq4$ and direct integration gives
+\[
+ \int_0^4\delta(t)\,dt=Re\,\frac{E_P(e^{zX})-1}{z}=0,\qquad
+ \int_0^4 t\delta(t)\,dt=-E_P(X)Re(1/z)\ne0.
+\]
+We use the two-sided extension of $D_P$ and $g_P=(\delta_0-P)*D_P$ from Section~\ref{counts}. Its expression in terms of $q$ is valid without any monotonicity of $w$. For $x\geq0$ we have
+\[
+ \begin{aligned}
+ \int_0^4 \delta(t)D_P(x-t)\,dt
+ &=\int_0^\infty J(t)g_P(x-t)\,dt\\
+ &=-Re\left(e^{-zx}\int_0^\infty e^{-zy}q(y)\,dy\right).
+ \end{aligned}
+\]
+The integrals converge absolutely. Using $q(y)=\int_y^4w(t)P(X>t-y)\,dt$ on $[0,4]$ and zero beyond, we obtain
+\[
+       \int_0^\infty e^{-zy}q(y)\,dy=\int_0^4 w(t)\kappa(t)\,dt .
+\]
+Hence $D_P$ also satisfies the first cycle equation for $P'$ with the same past. Uniqueness of its bounded solution proves $D_P=D_{P'}$.
+\end{proof}
+
+We will make the complex integral vanish by adding increasing functions to a positive constant. The direction of monotonicity is reversed when we return to the count coordinate.
+
+\begin{thm}\label{analytic}
+There are a threshold $C>0$, a positive real analytic growth law with $v'<0$ on $[0,C]$, and $2$ distinct positive real analytic remnant densities on $[0,C]$ giving the same function $M(x)$ at every $x\geq0$.
+\end{thm}
+
+\begin{proof}
+Start with masses $1-p,p$ at $1,4$, where $p=1/52$. Then $z=\log4+i\pi$ is a simple root, since $e^z=-4$, $e^{4z}=256$ and the derivative of the moment generating function is nonzero. We have
+\[
+ \kappa(4)=e^{-4z}\frac{E_P(e^{zX})-1}{z}=0,\qquad
+ \kappa'+z\kappa=p\quad\text{on }(1,4).
+\]
+Solving backwards gives, for $0<r<3$,
+\[
+              \frac{z^2}{p}\int_{4-r}^4\kappa(t)\,dt=1+zr-e^{zr}.
+\]
+Take $r=1,2,5/2$. With $a=\log4$ and $u=32-5\pi/2$ the three vectors on the right are
+\[
+       (5+a,\pi),\qquad (-15+2a,2\pi),\qquad (1+5a/2,-u).
+\]
+Their successive cyclic determinants are
+\[
+          25\pi,\qquad (15-2a)u-2\pi(1+5a/2),\qquad
+                    (1+5a/2)\pi+(5+a)u .
+\]
+All three are positive, using $a<2$ and $\pi<4$ for the middle one. The common complex multiplier preserves orientation. Thus the original three integrals span the plane by positive combinations. Indeed the three cyclic determinants in the appropriate order give a strictly positive linear dependence, which can be added to any real solution.
+
+\begin{center}
+\begin{tikzpicture}[x=.145cm,y=.108cm,>=stealth,font=\small]
+\draw[->,gray] (-15,0)--(10,0) node[right] {$Re$};
+\draw[->,gray] (0,-26)--(0,10) node[above] {$Im$};
+\coordinate (a) at (6.3863,3.1416);
+\coordinate (b) at (-12.2274,6.2832);
+\coordinate (c) at (4.4657,-24.146);
+\fill[blue!6] (a)--(b)--(c)--cycle;
+\draw[blue] (a)--(b)--(c)--cycle;
+\foreach \p/\r in {a/1,b/2,c/{5/2}}{
+\draw[->,magenta,thick] (0,0)--(\p);}
+\node[right] at (a) {$r=1$};
+\node[left] at (b) {$r=2$};
+\node[right] at (c) {$r=5/2$};
+\fill (0,0) circle (1.3pt);
+\begin{scope}[xshift=6.9cm,x=1.28cm,y=2.5cm]
+\draw[->] (0,-.87)--(4.37,-.87) node[right] {$t$};
+\draw[->] (0,-.87)--(0,.47);
+\foreach \v/\k in {1.5/magenta,2/blue,3/brown}
+ \draw[\k,thick] plot[domain=0:4,samples=170] (\x,{-.87+1/(1+exp(max(-8,min(8,-10*(\x-\v)))))});
+\foreach \v in {1,2,3,4}\draw (\v,-.87)--(\v,-.91) node[below] {$\v$};
+\node[left] at (0,.13) {$1$};
+\node at (2,.38) {$s_r(t)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Replace the indicators of the three upper intervals by
+\[
+                     s_r(t)=\frac{1}{1+\exp(-k(t-4+r))}.
+\]
+By dominated convergence the strict determinant signs persist for sufficiently large finite $k$. Next replace each atom by a narrow Gaussian centered there and normalized on $[0,4]$. The moment generating functions converge locally uniformly in the complex plane. The simple root continues to a nearby simple root by Rouch\'e's theorem, and the integrals of $s_r\kappa$ converge by bounded convergence, since the survival probabilities converge at all continuity points. Thus the determinant signs persist once again.
+
+For this last cycle law and its new root choose $\lambda_r>0$ so that
+\[
+          w(t)=1+\sum_{r\in\{1,2,5/2\}}\lambda_r s_r(t),\qquad
+          \int_0^4 w(t)\kappa(t)\,dt=0 .
+\]
+This is possible by the positive combination property. The function $w$ is real analytic with $w'>0$. Hence $h$ on $[0,4]$ has an analytic inverse and $v'(C-h(t))=-w'(t)/w(t)<0$.
+
+Finally the smoothed cycle density has positive minimum and the function $\delta$ in Lemma~\ref{cancel} is analytic on $[0,4]$, by integration of an analytic density from $t$ to $4$. Take any sufficiently small $\varepsilon>0$ in that lemma. Both cycle densities are positive and analytic. Their images under $t\mapsto C-h(t)$ have the same regularity, and the two mean count curves agree. The mean durations differ, so the two laws are distinct.
+\end{proof}
+
+For a numerical check take Gaussian standard deviation $0.012$ and $k=40$. The calculation in {\tt extensions.py} gives $z\simeq1.39037+3.15110i$ and coefficients approximately $0.1000,10.2035,10.0022$. The minimum of the density in such a construction can be very small. To see the perturbation more easily we give a second example with atoms.
+
+\begin{exam}\label{visible}
+Take $X=1,4$ with probabilities $5(1-\rho)/6,(1-\rho)/6$ and a uniform component on $[0,4]$ of weight $\rho$. For small positive $\rho$ there is a positive smooth speed giving two different remnant laws with identical mean counts.
+\end{exam}
+
+Indeed at $\rho=0$ we have a simple root $z=\log2+i\pi$, and direct integration gives
+\[
+ z\kappa(t)=
+ \begin{cases}
+ 1-e^{-zt}&0\leq t\leq1,\\
+ 1/6+(4/3)e^{-z(t-1)}&1\leq t\leq4.
+ \end{cases}
+\]
+In particular $z\kappa(1)=3/2$, $z\kappa(2)=-1/2$, and the imaginary part has left and right derivatives $-\pi/2,-4\pi/3$ at $1$. Thus for small $\eta>0$ the origin is strictly inside the triangle determined by the values at $1-\eta,1+\eta,2$. By continuity this remains true for small $\rho>0$ and for averages over narrow smooth bumps around these points. Adding a positive combination of the bumps to a positive constant gives the cancellation in Lemma~\ref{cancel}. Since $|\delta|\leq2$, any $0<\varepsilon<\rho/8$ preserves positivity of the continuous part.
+
+The following picture uses the numerical version in {\tt samemeans.py}, with $\rho=0.2$, Gaussian bumps at $0.75,1.25,2$ and $\varepsilon\simeq0.03871$, chosen from the calculated minimum of the perturbation. On the left is $\delta$. On the right are the count and residual mean differences, with $\Delta G$ magnified by $110$ in the vertical coordinate.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (6,0) node[above] {$t$};
+\draw[->] (0,-1.6) -- (0,1.6) node[right] {$\delta$};
+\foreach \x/\l in {1.4/1,2.8/2,4.2/3,5.6/4} \draw (\x,0.06) -- (\x,-0.06) node[below] {$\l$};
+\draw (0.06,1.2) -- (-0.06,1.2) node[left] {$1$};
+\draw (0.06,-1.2) -- (-0.06,-1.2) node[left] {$-1$};
+\draw[magenta,very thick] plot coordinates {(0.00,1.20) (0.07,1.14) (0.14,1.06) (0.21,0.95) (0.28,0.83) (0.35,0.69) (0.42,0.55) (0.49,0.40) (0.56,0.25) (0.63,0.11) (0.70,-0.03) (0.77,-0.16) (0.84,-0.27) (0.91,-0.37) (0.98,-0.46) (1.05,-0.52) (1.12,-0.57) (1.19,-0.60) (1.26,-0.62) (1.33,-0.61) (1.40,-0.60)};
+\draw[magenta,very thick] plot coordinates {(1.40,-1.40) (1.47,-1.33) (1.54,-1.23) (1.61,-1.10) (1.68,-0.96) (1.75,-0.81) (1.82,-0.64) (1.89,-0.47) (1.96,-0.30) (2.03,-0.13) (2.10,0.03) (2.17,0.18) (2.24,0.31) (2.31,0.42) (2.38,0.52) (2.45,0.60) (2.52,0.65) (2.59,0.69) (2.66,0.70) (2.73,0.70) (2.80,0.68) (2.87,0.64) (2.94,0.59) (3.01,0.53) (3.08,0.46) (3.15,0.38) (3.22,0.29) (3.29,0.21) (3.36,0.12) (3.43,0.04) (3.50,-0.03) (3.57,-0.11) (3.64,-0.17) (3.71,-0.23) (3.78,-0.27) (3.85,-0.31) (3.92,-0.33) (3.99,-0.35) (4.06,-0.35) (4.13,-0.35) (4.20,-0.34) (4.27,-0.32) (4.34,-0.29) (4.41,-0.26) (4.48,-0.22) (4.55,-0.18) (4.62,-0.14) (4.69,-0.10) (4.76,-0.06) (4.83,-0.02) (4.90,0.02) (4.97,0.05) (5.04,0.08) (5.11,0.11) (5.18,0.13) (5.25,0.15) (5.32,0.16) (5.39,0.17) (5.46,0.17) (5.53,0.17) (5.60,0.16)};
+\draw[magenta,dotted,thick] (1.4,-0.6) -- (1.4,-1.4);
+\begin{scope}[xshift=7.8cm]
+\draw[->] (0,0) -- (6.4,0) node[above] {$x$};
+\draw[->] (0,-0.8) -- (0,1.7);
+\foreach \x/\l in {1.5/2,3/4,4.5/6,6/8} \draw (\x,0.06) -- (\x,-0.06) node[below] {$\l$};
+\draw[blue,very thick] plot coordinates {(0.00,-0.45) (0.04,-0.12) (0.08,0.19) (0.11,0.48) (0.15,0.74) (0.19,0.96) (0.23,1.15) (0.26,1.29) (0.30,1.39) (0.34,1.45) (0.38,1.47) (0.41,1.45) (0.45,1.40) (0.49,1.32) (0.53,1.20) (0.56,1.07) (0.60,0.92) (0.64,0.76) (0.68,0.59) (0.71,0.41) (0.75,-0.06) (0.79,-0.01) (0.83,0.05) (0.86,0.10) (0.90,0.14) (0.94,0.19) (0.98,0.22) (1.01,0.25) (1.05,0.27) (1.09,0.29) (1.13,0.30) (1.16,0.30) (1.20,0.30) (1.24,0.29) (1.28,0.28) (1.31,0.26) (1.35,0.24) (1.39,0.21) (1.43,0.19) (1.46,0.16) (1.50,-0.07) (1.54,0.05) (1.58,0.17) (1.61,0.27) (1.65,0.36) (1.69,0.44) (1.73,0.51) (1.76,0.56) (1.80,0.60) (1.84,0.62) (1.88,0.63) (1.91,0.63) (1.95,0.61) (1.99,0.58) (2.03,0.54) (2.06,0.49) (2.10,0.44) (2.14,0.38) (2.18,0.32) (2.21,0.26) (2.25,0.07) (2.29,0.10) (2.33,0.14) (2.36,0.18) (2.40,0.21) (2.44,0.24) (2.48,0.26) (2.51,0.28) (2.55,0.30) (2.59,0.31) (2.63,0.32) (2.66,0.32) (2.70,0.32) (2.74,0.31) (2.78,0.31) (2.81,0.29) (2.85,0.28) (2.89,0.26) (2.93,0.25) (2.96,0.23) (3.00,0.06) (3.04,0.15) (3.08,0.24) (3.11,0.32) (3.15,0.39) (3.19,0.45) (3.23,0.50) (3.26,0.53) (3.30,0.56) (3.34,0.58) (3.38,0.58) (3.41,0.57) (3.45,0.56) (3.49,0.54) (3.53,0.50) (3.56,0.47) (3.60,0.43) (3.64,0.38) (3.68,0.33) (3.71,0.29) (3.75,0.10) (3.79,0.16) (3.83,0.22) (3.86,0.27) (3.90,0.31) (3.94,0.35) (3.98,0.39) (4.01,0.41) (4.05,0.43) (4.09,0.44) (4.13,0.45) (4.16,0.45) (4.20,0.44) (4.24,0.43) (4.28,0.41) (4.31,0.39) (4.35,0.36) (4.39,0.34) (4.43,0.31) (4.46,0.28) (4.50,0.13) (4.54,0.19) (4.58,0.25) (4.61,0.30) (4.65,0.35) (4.69,0.39) (4.73,0.42) (4.76,0.45) (4.80,0.46) (4.84,0.48) (4.88,0.48) (4.91,0.48) (4.95,0.47) (4.99,0.45) (5.03,0.43) (5.06,0.41) (5.10,0.38) (5.14,0.35) (5.18,0.32) (5.21,0.29) (5.25,0.17) (5.29,0.21) (5.33,0.25) (5.36,0.29) (5.40,0.32) (5.44,0.35) (5.48,0.38) (5.51,0.40) (5.55,0.41) (5.59,0.42) (5.63,0.42) (5.66,0.42) (5.70,0.42) (5.74,0.41) (5.78,0.40) (5.81,0.38) (5.85,0.36) (5.89,0.34) (5.93,0.32) (5.96,0.30)};
+\draw[magenta,very thick] (0,0) -- (6,0);
+\node[blue] at (1.4,1.7) {$\Delta G$};
+\node[magenta] at (5.2,-0.65) {$\Delta M=0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+On the window $0<x<8$, for mesh sizes $1/250$, $1/500$ and $1/1000$, the largest computed discrepancies in $M$ are respectively $4.11\cdot10^{-8}$, $1.02\cdot10^{-8}$ and $2.56\cdot10^{-9}$. The largest discrepancy in $G$ is about $0.0134$ throughout these refinements. Thus the two observables can be distinguished even at a modest numerical resolution.
+
+Theorems~\ref{r6-3}, \ref{increasing} and \ref{analytic} leave a question about decreasing speeds. Some of them, including decreasing affine speeds positive up to $C$, still give recovery.
+
+\begin{question}\label{classify}
+Which positive decreasing speeds $v$ have the property that the mean count $M(x)$ on $[0,L(0)]$ determines the remnant law for every cycle distribution of finite mean?
+\end{question}
+
+One possibility is to study the zeros of $\int_0^T e^{-zy}q(y)\,dy$ from Section~\ref{counts} when $T<\infty$. The construction above uses a zero shared with $E(e^{zX})-1$. It would be interesting to know to what extent such coincidences are necessary for failure of recovery.
+
+\section{Strontium counts and further questions}\label{data}
+
+Let us come back to strontium. In the estimate used by Mickelson et al.\ \cite{mic}, the critical atom number for a negative scattering length $a_{88}$ is
+\[
+           C\simeq0.575\,\frac{a_{ho}}{|a_{88}|},\qquad
+           a_{ho}=\sqrt{\frac{\hbar}{m_{at}\overline\omega}} ,
+\]
+where $m_{at}$ is the atomic mass and $\overline\omega$ the geometric mean trap frequency. The small value of $|a_{88}|$, about $2$ Bohr radii, allows condensates containing thousands of atoms. The formula also shows why the threshold may change during an evaporation ramp.
+
+The Rice measurements in Fig.~4 of Mickelson et al.\ \cite{mic} follow such a ramp. Stellmer, Grimm and Schreck \cite{sgs} describe the Rice counts as roughly evenly distributed between $0.4C$ and $C$. Taken literally this gives the histogram of Example~\ref{r1-4}. Even if all counts were sampled at stationary clock times with one common threshold, this histogram would allow both a constant speed with $40\%$ survival and a speed proportional to $N$ with a random remnant. The atom counts alone do not select one of these interpretations.
+
+There are two further series in the thesis of Yan \cite{yan}. Figure 3.8 gives $56$ measurements before optical tuning and Fig.~4.15 gives $53$ measurements in a dimple trap before photoassociation. In the latter the reported counts range from about $7000$ to $10000$. These are different preparations, and pooling them would obscure the role of the trap in the above formula.
+
+The Innsbruck experiment of Stellmer, Grimm and Schreck \cite{sgs}, Section VI, reports a condensate of $6000$ atoms with relative standard deviation $9\%$, and an estimated critical number of $7500$. We first compare the marked point with the smallest possible stationary spreads at fixed $m/C$ for three speeds. The curves are computed from the fixed remnant of Theorem~\ref{r2-2}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->] (0,0) -- (9.6,0) node[right] {$m/C$};
+\draw[->] (0,0) -- (0,4.6) node[above] {$\sigma/m$};
+\foreach \x/\l in {1.5/0.7,4.5/0.8,7.5/0.9} \draw (\x,0) -- (\x,-0.08) node[below] {$\l$};
+\foreach \y/\l in {1.2/0.1,2.4/0.2,3.6/0.3} \draw (0,\y) -- (-0.08,\y) node[left] {$\l$};
+\draw[blue,very thick] plot coordinates {(0.51,4.24) (0.52,4.22) (0.54,4.20) (0.57,4.18) (0.61,4.15) (0.65,4.11) (0.70,4.07) (0.75,4.03) (0.81,3.98) (0.87,3.93) (0.94,3.88) (1.01,3.82) (1.09,3.77) (1.18,3.70) (1.27,3.64) (1.36,3.58) (1.46,3.51) (1.56,3.44) (1.66,3.38) (1.77,3.31) (1.88,3.23) (2.00,3.16) (2.12,3.09) (2.24,3.02) (2.37,2.94) (2.50,2.87) (2.63,2.80) (2.76,2.72) (2.90,2.65) (3.04,2.58) (3.18,2.50) (3.33,2.43) (3.48,2.35) (3.63,2.28) (3.78,2.21) (3.94,2.14) (4.10,2.06) (4.26,1.99) (4.42,1.92) (4.58,1.85) (4.75,1.78) (4.92,1.71) (5.09,1.64) (5.26,1.57) (5.44,1.51) (5.61,1.44) (5.79,1.37) (5.97,1.31) (6.15,1.24) (6.33,1.18) (6.52,1.12) (6.70,1.05) (6.89,0.99) (7.08,0.93) (7.27,0.87) (7.46,0.81) (7.65,0.75) (7.85,0.69) (8.04,0.64) (8.24,0.58) (8.44,0.52) (8.64,0.47) (8.84,0.41)};
+\draw[magenta,very thick] plot coordinates {(0.03,3.71) (0.24,3.60) (0.45,3.49) (0.66,3.38) (0.87,3.28) (1.08,3.17) (1.29,3.07) (1.50,2.97) (1.71,2.87) (1.92,2.78) (2.13,2.68) (2.34,2.59) (2.55,2.50) (2.76,2.41) (2.97,2.32) (3.18,2.24) (3.39,2.15) (3.60,2.07) (3.81,1.99) (4.02,1.91) (4.23,1.83) (4.44,1.76) (4.65,1.68) (4.86,1.61) (5.07,1.53) (5.27,1.46) (5.48,1.39) (5.69,1.32) (5.90,1.25) (6.11,1.19) (6.32,1.12) (6.53,1.06) (6.74,0.99) (6.95,0.93) (7.16,0.87) (7.37,0.81) (7.58,0.75) (7.79,0.69) (8.00,0.63) (8.21,0.57) (8.42,0.52) (8.63,0.46) (8.84,0.41)};
+\draw[brown,very thick] plot coordinates {(0.05,3.19) (0.34,3.07) (0.62,2.96) (0.91,2.85) (1.19,2.74) (1.46,2.64) (1.74,2.54) (2.01,2.44) (2.28,2.34) (2.54,2.25) (2.80,2.16) (3.06,2.07) (3.32,1.98) (3.58,1.90) (3.83,1.82) (4.08,1.74) (4.33,1.66) (4.58,1.58) (4.82,1.51) (5.06,1.43) (5.31,1.36) (5.55,1.29) (5.78,1.22) (6.02,1.15) (6.25,1.09) (6.49,1.02) (6.72,0.96) (6.95,0.89) (7.18,0.83) (7.40,0.77) (7.63,0.71) (7.85,0.65) (8.07,0.59) (8.30,0.54) (8.52,0.48) (8.74,0.42) (8.95,0.37)};
+\fill (4.5,1.08) circle (2pt) node[left] {$9\%$};
+\foreach \c/\y/\t in {blue/4/{v=1/n},magenta/3.5/{v=1},brown/3/{v=n}} {\draw[\c,very thick] (6.6,\y) -- (7.3,\y); \node[right] at (7.3,\y) {$\t$};}
+\end{tikzpicture}
+\end{center}
+
+At $m/C=0.8$ the three minima are $15.73\%$, $14.43\%$ and $13.38\%$ for $v=1/n,1,n$, respectively. For instance, for $v=n$ the fixed remnant $r$ satisfies $m=(C-r)/\log(C/r)$ and the second moment is $m(C+r)/2$. For any decreasing speed Theorem~\ref{r3-1} allows $9\%$ at $m=6000$ only if $C\leq6000(1+0.09\sqrt3)\simeq6935$.
+
+There was little coolant left in these Innsbruck runs at the end of evaporation, with little further cooling expected. We therefore cannot regard the runs as stationary samples of repeated cycles. A comparison with Theorem~\ref{contrast} is useful for designing a different experiment. Suppose that a stationary histogram with fixed $C$ had the reported $m=6000$ and $\sigma=540$. Put $u=\sigma/(C-m)$. For $u<1/\sqrt3$ the least admissible upper bound on the growth ratio must satisfy
+\[
+          A\geq 1+\frac{3r-1}{(1-r)^3},\qquad
+                    r=(\sqrt{1+u^2}-u)^2 .
+\]
+The following computations use the two speeds in the equality example. The last column is the count at which the speed changes.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{r|c|c|c|c}
+$C$ & $u$ & least $A$ & remnant & change of speed\\ \hline
+$7000$ & $0.540$ & $1.252$ & $5095$ & $6322$\\
+$7200$ & $0.450$ & $2.290$ & $5165$ & $6349$\\
+$7500$ & $0.360$ & $4.719$ & $5232$ & $6380$
+\end{tabular}
+\end{center}
+
+The row at $7000$ is motivated by a separate observation of Stellmer et al.\ \cite{sgs} with a larger initial number of coolant atoms. The middle row illustrates the sensitivity to $C$. The two speeds need only occur somewhere in the visited range. Even a stationary histogram of this kind would give no location for the increase without further assumptions.
+
+\begin{question}\label{speedq}
+How does the speed of growth of a sympathetically cooled strontium-88 condensate vary with the number of atoms close to the collapse threshold?
+\end{question}
+
+One way to approach this question is to compare short runs prepared at several initial count levels under the same cooling conditions. For a continuous $v$, at a level $n$ strictly below the threshold and a time $t$ of continuity of $a$, the initial slope is $a(t)v(n)$. Ratios of slopes taken at the same time cancel the common cooling factor. Measurements at several times also test the separation of variables. For two levels and two times the matrix of slopes has determinant zero in our model. A microscopic derivation would need to account for the surrounding gas.
+
+For instance the kinetic equation of Gardiner et al.\ \cite{gzb} suggests considering, for fixed reservoir parameters, a speed of the form
+\[
+       v(n)=2W^+(n)[1+n(1-e^{b(n)})],\qquad
+       b(n)=\frac{\mu_n-\mu_{\rm res}}{k_B T_{\rm res}} .
+\]
+Here $W^+$ is a feeding rate, $\mu_n$ the condensate chemical potential and $\mu_{\rm res},T_{\rm res}$ the reservoir chemical potential and temperature. With $W^+$ and $b$ frozen this is an affine speed, and Theorem~\ref{r6-3} applies wherever it is positive. More generally, where the factors are differentiable and positive we have
+\[
+ \frac{v'}{v}=\frac{(W^+)'}{W^+}
+        +\frac{1-e^b-ne^b b'}{1+n(1-e^b)}.
+\]
+Thus $b\leq0$, $b'\leq0$ and $(W^+)'\geq0$ would suffice for Theorem~\ref{increasing}. The applicability of these conditions to an attractive strontium gas with a depleting coolant requires a separate study.
+
+There is a further distinction between a fluctuating and a moving threshold. If the threshold follows a known differentiable curve $C(t)$, the normalized count $y=N/C(t)$ between collapses satisfies
+\[
+               \frac{dy}{dt}=\frac{a(t)}{C(t)}v(C(t)y)
+                              -\frac{C'(t)}{C(t)}y .
+\]
+Even after changing the clock, the drift term can depend on the ramp. For $v(n)=n$ the two terms combine and a further change of clock works provided $a(t)-C'(t)/C(t)>0$. For a general speed this is a different problem from the independent choice of endpoints in Section 4.
+
+\begin{question}\label{movingq}
+For a known moving threshold and a prescribed cooling history, when do the mean counts after a synchronized collapse determine the law of the fraction of atoms left at each collapse?
+\end{question}
+
+For this problem it would be useful to record with each count the stopping time, the trap frequencies and the supply of coolant, and, when possible, the time of the first collapse. A separate set of runs with the stopping time randomized in calibrated clock units would allow a direct test of the stationary bounds.
+
+We end with a description of the numerical checks. The accompanying Python programs use NumPy, SciPy and mpmath. Their inputs are specified in the programs. The numerical count examples illustrate the formulas and use no fit to individual experimental runs.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{l|l}
+Program & Calculation\\ \hline
+{\tt stationary.py} & Two models giving one stationary histogram\\
+{\tt convex.py} & Convex comparisons for step speeds\\
+{\tt bounds.py} & Spread, skewness and the three minimal curves\\
+{\tt thresholds.py} & Threshold mixtures and the power law comparison\\
+{\tt prescribed.py} & Prescribed times and harmonic damping\\
+{\tt inversion.py} & Recovery from residual and affine count means\\
+{\tt stability.py} & Uniform and grid estimates for recovery\\
+{\tt samemeans.py} & Different remnant laws giving the same mean counts\\
+{\tt extensions.py} & Interval test, sharp bounds, roots and analytic example\\
+{\tt figures.py} & Coordinates for the numerical figures
+\end{tabular}
+\end{center}
+
+For example, the time curves in Sections 7 and 9 use a uniform cycle distribution on $[a,a+b]$ of mean $1$ with $a=1-\sqrt3 c$ and $b=2\sqrt3 c$. By inclusion and exclusion on the cube, for $j\geq1$,
+\[
+ P(S_j\leq x)=\frac{1}{j!b^j}\sum_{\ell=0}^j(-1)^\ell
+                \binom{j}{\ell}(x-ja-\ell b)_+^j .
+\]
+Only $j\leq x/a$ contribute to $U(x)$ beyond the origin. We sum these polynomials and their integrals before rounding. The moment identity in Proposition~\ref{ordinary} and Theorem~\ref{r6-1} give
+\[
+      E(B(x))=U(x)-x,\qquad
+      E(B(x)^2)=(1+c^2)U(x)-2\int_0^xU(t)\,dt+x^2 .
+\]
+At $x=8$ the means are $0.500197$ and $0.531284$ for $c=0.1$ and $0.25$, with standard deviations $0.328416$ and $0.337068$. The limiting means are $0.505$ and $0.53125$. The difference at the smaller noise level is still visible after eight cycles.
+
+All the programs can be run together with {\tt python3 run\_all.py}. Among the checks, the quotient of the two suprema in Theorem~\ref{r7-2}, multiplied by the larger mean cycle time, reaches $3.99933$ at $\eta=10^{-4}$ in the example of Theorem~\ref{four}.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{asm} S. Asmussen, Applied probability and queues, Springer (2003).
+\bibitem{boas} R.P. Boas Jr., Entire functions, Academic Press (1954).
+\bibitem{bps} O. Boxma, D. Perry, W. Stadje and S. Zacks, A Markovian growth-collapse model, \emph{Adv. Appl. Probab.} \textbf{38} (2006), 221--243.
+\bibitem{bco} P.L. Brockett and S.H. Cox, Insurance calculations using incomplete information, \emph{Scand. Actuar. J.} (1985), 94--108.
+\bibitem{bcs} P.L. Brockett, S.H. Cox and Y. Song, \href{https://iiif.library.cmu.edu/file/Cooper_box00024_fld00023_bdl0001_doc0002/Cooper_box00024_fld00023_bdl0001_doc0002.pdf}{Estimating the intrinsic rate of growth for a stable population using partial stochastic information}, manuscript, Carnegie Mellon University Libraries, Cooper collection.
+\bibitem{dha} S. Dharmadhikari and K. Joag-Dev, Unimodality, convexity, and applications, Academic Press (1988).
+\bibitem{dra} C. Dombry and L. Rabehasaina, High order expansions for renewal functions and applications to ruin theory, \emph{Ann. Appl. Probab.} \textbf{27} (2017), 2342--2382.
+\bibitem{dst} R.A. Duine and H.T.C. Stoof, Stochastic dynamics of a trapped Bose-Einstein condensate, \emph{Phys. Rev. A} \textbf{65} (2001), 013603.
+\bibitem{fel} W. Feller, An introduction to probability theory and its applications, Vol. 2, Wiley (1971).
+\bibitem{gzb} C.W. Gardiner, P. Zoller, R.J. Ballagh and M.J. Davis, Kinetics of Bose-Einstein condensation in a trap, \emph{Phys. Rev. Lett.} \textbf{79} (1997), 1793--1796.
+\bibitem{gsp} J.M. Gerton, D. Strekalov, I. Prodan and R.G. Hulet, Direct observation of growth and collapse of a Bose-Einstein condensate with attractive interactions, \emph{Nature} \textbf{408} (2000), 692--695.
+\bibitem{gg} P.L. Gupta and R.C. Gupta, A characterization of the Poisson process, \emph{J. Appl. Probab.} \textbf{23} (1986), 233--235.
+\bibitem{jau} M. Jauch, A.F. Barrientos, V. Pe\~na and D.S. Matteson, Mixture representations and Bayesian nonparametric inference for likelihood ratio ordered distributions, \emph{Bayesian Anal.} \textbf{21} (2026), 1277--1300.
+\bibitem{jro} N.L. Johnson and C.A. Rogers, The moment problem for unimodal distributions, \emph{Ann. Math. Statist.} \textbf{22} (1951), 433--439.
+\bibitem{kul} V.N. Kulikov and H.P. Lopuha\"a, The behavior of the NPMLE of a decreasing density near the boundaries of the support, \emph{Ann. Statist.} \textbf{34} (2006), 742--768.
+\bibitem{llp} C. Lef\`evre and S. Loisel, On $s$-convex extrema for $t$-monotone distributions, with applications, \href{https://hal.science/hal-00442047v1}{hal-00442047v1} (2009).
+\bibitem{ll} C. Lef\`evre and S. Loisel, Stationary-excess operator and convex stochastic orders, \emph{Insurance Math. Econom.} \textbf{47} (2010), 64--75.
+\bibitem{mic} P.G. Mickelson, Y.N. Martinez de Escobar, M. Yan, B.J. DeSalvo and T.C. Killian, Bose-Einstein condensation of ${}^{88}$Sr through sympathetic cooling with ${}^{87}$Sr, \emph{Phys. Rev. A} \textbf{81} (2010), 051601.
+\bibitem{pgs} B. Pietras, N. Gallice and T. Schwalger, Low-dimensional firing-rate dynamics for populations of renewal-type spiking neurons, \emph{Phys. Rev. E} \textbf{102} (2020), 022407.
+\bibitem{rss} C.R. Rao, T. Sapatinas and D.N. Shanbhag, The integrated Cauchy functional equation: some comments on recent papers, \emph{Adv. Appl. Probab.} \textbf{26} (1994), 825--829.
+\bibitem{rhb} P.A. Ruprecht, M.J. Holland, K. Burnett and M. Edwards, Time-dependent solution of the nonlinear Schr\"odinger equation for Bose-condensed trapped neutral atoms, \emph{Phys. Rev. A} \textbf{51} (1995), 4704--4711.
+\bibitem{sgw} C.A. Sackett, J.M. Gerton, M. Welling and R.G. Hulet, Measurements of collective collapse in a Bose-Einstein condensate with attractive interactions, \emph{Phys. Rev. Lett.} \textbf{82} (1999), 876--879.
+\bibitem{ssh} C.A. Sackett, H.T.C. Stoof and R.G. Hulet, Growth and collapse of a Bose-Einstein condensate with attractive interactions, \emph{Phys. Rev. Lett.} \textbf{80} (1998), 2031--2034.
+\bibitem{sha} M. Shaked and J.G. Shanthikumar, Stochastic orders, Springer (2007).
+\bibitem{sgs} S. Stellmer, R. Grimm and F. Schreck, Production of quantum-degenerate strontium gases, \emph{Phys. Rev. A} \textbf{87} (2013), 013611.
+\bibitem{sti} S. Stidham Jr., Cost models for stochastic clearing systems, \emph{Oper. Res.} \textbf{25} (1977), 100--127.
+\bibitem{whi} W. Whitt, The renewal-process stationary-excess operator, \emph{J. Appl. Probab.} \textbf{22} (1985), 156--167.
+\bibitem{yan} M. Yan, Optical Feshbach resonances and coherent photoassociation in a strontium Bose-Einstein condensate, PhD thesis, Rice University (2013).
+\end{thebibliography}
+\end{document}
